@@ -1,0 +1,2207 @@
+/* file: src/app/globals.css */
+* {
+  box-sizing: border-box;
+}
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+  position: relative;
+}
+
+/* שכבת רעש עדין (גלובלית – עדין מאוד) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  mix-blend-mode: soft-light;
+  background-size: 180px 180px;
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23f)" fill="none"/></svg>');
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.015;
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+  background: radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.12), transparent 60%), radial-gradient(2px 2px at 70% 60%, rgba(0, 0, 0, 0.15), transparent 60%),
+    radial-gradient(2px 2px at 40% 80%, rgba(255, 255, 255, 0.1), transparent 60%);
+}
+body::before,
+body::after {
+  z-index: 0;
+}
+.main-layer {
+  position: relative;
+  z-index: 1;
+}
+
+/* קישורים (גלובלי) */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+a:focus {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* רשימות (גלובלי) */
+ul {
+  list-style: disc;
+}
+ul,
+ol {
+  padding-inline-start: 18px;
+  margin: 0;
+}
+
+/* רספונסיביות (גלובלי) */
+@media (max-width: 640px) {
+  .public-root main,
+  .admin-root main {
+    padding: 12px;
+  }
+  .public-root .h1,
+  .public-root h1 {
+    font-size: 26px;
+  }
+  .public-root .h2,
+  .public-root h2 {
+    font-size: 20px;
+  }
+}
+
+/* כותרות זהב נוצץ גלובליות */
+.h1,
+.h2 {
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.45);
+}
+/* ===========================
+   ציבורי — .public-root
+   =========================== */
+
+/* רקע קטיפה בורדו (ציבורי בלבד) */
+.public-root body,
+.public-root {
+  color: #e9e2d0;
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+}
+.public-root {
+  background: radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.25), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.25), transparent 80%),
+    linear-gradient(135deg, #20000e, #2b0016, #4a0f2f, #20000e);
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* מבנה עמוד ציבורי */
+.public-root main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* כותרות זהב נוצץ (ציבורי) */
+.public-root .h1,
+.public-root h1,
+.public-root .h2,
+.public-root h2 {
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.45);
+  margin: 0 0 20px;
+  justify-self: center;
+}
+
+/* כרטיסים — ציבורי */
+.public-root .card {
+  position: relative;
+  overflow: hidden;
+  margin: 16px 0;
+  padding: 20px;
+  border-radius: 18px;
+  border: none;
+  background: radial-gradient(circle at 25% 20%, rgba(140, 20, 60, 0.35), transparent 70%), radial-gradient(circle at 70% 80%, rgba(100, 0, 40, 0.35), transparent 80%),
+    linear-gradient(135deg, #2b0016, #4a0f2f, #6b1f45, #2b0016);
+
+  background-size: 200% 200%;
+  animation: velvetShift 15s ease infinite;
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -2px 12px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+.public-root .card::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 55%;
+  background: radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.07) 40%, transparent 100%);
+  pointer-events: none;
+}
+.public-root .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@keyframes velvetShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* כפתורים — ציבורי */
+.public-root .btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #6e0d20, #4a0014);
+  color: #ffd700;
+  border: 1px solid #d4a017;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease-in-out;
+}
+.public-root .btn--secondary {
+  background: #555;
+  color: #fff;
+}
+.public-root .btn--danger {
+  background: #a00;
+  color: #fff;
+}
+.public-root .btn--accent {
+  background: linear-gradient(90deg, #ffd700, #d4a017);
+  color: #2a000b;
+}
+.public-root .btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+.public-root .btn:active {
+  transform: translateY(1px);
+}
+
+/* טפסים — ציבורי */
+.public-root input,
+.public-root textarea,
+.public-root select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font: inherit;
+  color: #2a000b;
+  background: #fff;
+}
+.public-root input:focus,
+.public-root textarea:focus,
+.public-root select:focus {
+  outline: 2px solid #ffd700;
+  border-color: #d4a017;
+}
+
+/* ניווט עליון — ציבורי */
+.public-root .nav-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 16px;
+}
+.public-root .nav-item {
+  display: flex;
+  align-items: center;
+}
+.public-root .nav-item + .nav-item::before {
+  content: '|';
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 10px;
+}
+.public-root .nav-item a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  color: #e9e2d0;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.public-root .nav-item a:hover {
+  filter: brightness(1.2);
+}
+.public-root .nav-item a:active {
+  transform: translateY(1px);
+}
+
+.public-root .single-time {
+  /* העיצוב שלך למניין יחיד */
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-weight: 800;
+}
+
+/* === זמני היום (גרסה קבועה 4x2) — מבודד מקומות אחרים === */
+.public-root .times-wrap--grid8 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 20px;
+  justify-items: center;
+  align-items: stretch;
+  margin-top: 12px;
+}
+
+/* קובייה – שליטה מלאה בריווחים */
+.public-root .times-wrap--grid8 .time-pill {
+  width: 100%;
+  max-width: 200px;
+  padding: 12px 10px; /* פנימי */
+  margin: 0; /* חיצוני נשלט ע״י gap */
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.public-root .times-wrap--grid8 .time-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* מובייל: 2 בעמודה (לא נוגע בשאר times-wrap) */
+@media (max-width: 640px) {
+  .public-root .times-wrap--grid8 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ספינר + פייד־אין לקוביות בזמני היום בלבד */
+.public-root .times-wrap--grid8 .spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ni-spin 0.8s linear infinite;
+  margin: 18px auto;
+}
+
+@keyframes ni-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.public-root .times-wrap--grid8 .time-pill.is-ready {
+  animation: ni-fade-in 240ms ease-out;
+}
+@keyframes ni-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === גלגל טעינה בקוביות === */
+.public-root .spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffd700;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 18px auto; /* מרכז בגלוי */
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* “זמני היום” */
+.public-root .times-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.public-root .time-pill {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.public-root .time-label {
+  font-weight: 700;
+  font-size: 20px;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+.public-root .time-value {
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+}
+
+.public-root .time-multi {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  vertical-align: middle;
+}
+
+/* דגשות */
+.public-root #today b,
+.public-root .card b {
+  color: #ffd700;
+}
+
+/* לוח תפילות */
+.public-root .board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+/* לוח תפילות: טור יחיד גם בדסקטופ */
+#board .board-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 16px !important;
+}
+@media (min-width: 980px) {
+  #board .board-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+.public-root .board-card {
+  border-radius: 16px;
+  padding: 16px;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.public-root .board-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.public-root .board-title {
+  justify-self: center;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 1px rgba(255, 215, 0, 0.6);
+  font-size: 1.1rem;
+  margin: 0px;
+}
+.public-root .board-subtitle {
+  font-weight: 700;
+  color: #ffd700;
+  text-shadow: 0 0 1px rgba(255, 215, 0, 0.5);
+  margin: 6px 0;
+  justify-self: center;
+}
+.public-root .board-sep {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.5));
+  margin: 8px 0;
+}
+.public-root .board-list {
+  list-style: none;
+  margin: 10px;
+  padding: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.public-root .board-row {
+  display: grid;
+  grid-template-columns: 110px 1fr; /* נשאר */
+  align-items: baseline; /* ← מיושר לבייסליין */
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+#board .board-row__times {
+  min-width: 0;
+} /* לאפשר שבירה/כיווץ */
+
+/* ימי חול: כמו שבת – תווית | נקודות | זמן */
+#board .board-row {
+  display: grid !important;
+  grid-template-columns: auto minmax(32px, 1fr) auto;
+  align-items: baseline !important; /* ← היה center */
+  gap: 0 !important;
+}
+
+/* נקודות בין שם התפילה לזמן (ימי חול) */
+.public-root .board-dots {
+  height: 0; /* ← במקום height קבוע */
+  border-bottom: 1.6px dotted currentColor;
+  opacity: 0.6;
+  align-self: baseline; /* ← היה center */
+  position: relative;
+  top: 0.22em; /* טיפה מתחת לשם */
+  margin: 0;
+  justify-self: stretch;
+  background: none; /* הסרת ה-radial-gradient הישן */
+}
+
+.public-root .board-row__times .first-time {
+  display: inline;
+}
+.public-root .board-row__times .more-times {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.public-root .board-row__label {
+  font-weight: 700;
+  padding-inline-end: 12px;
+}
+.public-root .board-row__times {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  padding-inline-start: 10px;
+}
+.public-root .board-multi {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.public-root .slot-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  /* border-radius: 999px; */
+  /* background: rgba(255, 255, 255, 0.12); */
+  /* box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); */
+}
+
+/* שורות דו־עמודתיות */
+.public-root .row2 {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px;
+  align-items: center;
+}
+.public-root .row2-label {
+  justify-self: end;
+  font-weight: 800;
+  color: #e9e2d0;
+}
+.public-root .row2-body {
+  justify-self: start;
+}
+.public-root .row2-item {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 1.15rem;
+}
+.public-root .row2-item b {
+  color: #ffd700;
+  font-weight: 800;
+}
+
+.public-root .board-dots,
+.public-root .shab-dots {
+  margin-inline: 2px;
+}
+
+/* כפתור ה-PDF מתחת לכותרת בכרטיס ימי חול */
+.public-root .print-btn {
+  margin: 0px 0 10px;
+  align-self: start;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+}
+/* תבנית שבת */
+.public-root .shab-board {
+  display: grid;
+  gap: 10px;
+  margin: 10px;
+  padding: 10px;
+}
+
+.public-root .shab-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline; /* נשאר */
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.public-root .shab-time .first-time {
+  display: inline;
+}
+.public-root .shab-time .more-times {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.public-root .shab-label {
+  font-weight: 700;
+}
+.public-root .shab-time {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.public-root .shab-dots {
+  height: 0; /* ← במקום height קבוע */
+  border-bottom: 1.6px dotted currentColor;
+  opacity: 0.5;
+  align-self: baseline; /* ← היה center */
+  position: relative;
+  top: 0.22em;
+  margin: 0;
+  background: none; /* הסרת ה-radial-gradient */
+}
+
+.public-root .shab-note {
+  margin: 6px 14px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* כניסת מנהל – אינליין (מופיע בציבורי) */
+.public-root .inline-admin {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.public-root .admin-login-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.public-root .admin-input--glass {
+  min-width: 230px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #2a000b;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.78));
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+.public-root .admin-input--glass:focus {
+  outline: none;
+  border-color: #d4a017;
+  box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.public-root .admin-error {
+  color: red;
+  font-size: 26px;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.public-root .qlink:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  transition: all 0.15s ease;
+}
+.public-root .qlink:active {
+  transform: translateY(0);
+}
+
+/* גריד */
+.public-root .roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+/* כרטיס נקי */
+.public-root .role-card {
+  border-radius: 18px;
+  padding: 18px 16px;
+  /* background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); */
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  text-align: center;
+  position: relative;
+}
+/* .public-root .role-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+} */
+
+/* כותרת/שם */
+.public-root .role-header {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.public-root .role-title {
+  font-weight: 900;
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 1px rgba(255, 215, 0, 0.6);
+}
+.public-root .role-name {
+  font-weight: 800;
+  font-size: 1.06rem;
+}
+
+/* טבעת עגולה בסגנון האתר */
+.public-root .role-avatar-ring {
+  --ring: conic-gradient(from 0deg, #ffd700, #fff6c3, #d4a017, #ffd700);
+  padding: 1px;
+  border-radius: 50%;
+  background: var(--ring);
+  width: 144px;
+  height: 144px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.public-root .role-avatar-ring::before {
+  content: '';
+  position: absolute;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  inset: 0;
+  filter: blur(8px);
+  opacity: 0.15;
+  background: var(--ring);
+  z-index: -1;
+}
+.public-root .role-avatar-img {
+  width: 140px;
+  height: 140px;
+
+  border-radius: 50%;
+  object-fit: cover;
+  background: #222;
+}
+.public-root .role-avatar-fallback {
+  width: 140px;
+  height: 140px;
+
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffd700;
+  font-weight: 900;
+  font-size: 22px;
+}
+
+/* פרטים קטנים ונקיים */
+.public-root .role-fields {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.public-root .role-fields--lite .role-field {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  font-size: 0.62rem;
+  opacity: 0.95;
+}
+.public-root .role-field__label {
+  font-weight: 700;
+}
+.public-root .role-field__dots {
+  height: 1px;
+  align-self: center;
+  background-image: radial-gradient(currentColor 0.9px, transparent 1px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  opacity: 0.38;
+}
+.public-root .role-field__value a {
+  color: #ffd700;
+}
+
+@media (max-width: 640px) {
+  .public-root .role-avatar-ring {
+    width: 106px;
+    height: 106px;
+  }
+  .public-root .role-avatar-img,
+  .public-root .role-avatar-fallback {
+    width: 100px;
+    height: 100px;
+  }
+  .public-root .role-fields--lite .role-field {
+    font-size: 0.88rem;
+  }
+}
+
+/* --- Directory cards --- */
+.dir-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 980px) {
+  .dir-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .dir-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dir-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--ni-surface, rgba(255, 255, 255, 0.06));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  min-height: 200px;
+  overflow: hidden;
+}
+
+.dir-avatar {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  line-height: 1;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.15) 40%, transparent 41%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.dir-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.dir-name {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dir-line {
+  font-size: 14px;
+  color: var(--ni-muted, #bbb);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dir-line a {
+  color: inherit;
+  text-decoration: none;
+}
+.dir-line a:hover {
+  text-decoration: underline;
+}
+
+.dir-notes {
+  margin-top: auto; /* דוחף את ההערה לתחתית הכרטיס */
+  font-size: 13px;
+  color: #b6b6b6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* -------- Admin Directory (modal + actions) -------- */
+
+#directory .dir-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  #directory .dir-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 980px) {
+  #directory .dir-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* כרטיס כמו בדף הראשי */
+/* קיים – הוסף את שתי השורות הראשונות */
+#directory .dir-card {
+  position: relative; /* חדש */
+  padding-bottom: 48px; /* חדש: מקום לשורת הכפתורים */
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* חדש – מיקום הכפתורים שמאל-תחתית + רווח ביניהם */
+#directory .dir-card .dir-actions {
+  position: absolute;
+  left: 14px; /* שמאל */
+  bottom: 12px; /* תחתית */
+  display: flex;
+  gap: 10px; /* רווח בין הכפתורים */
+}
+
+/* האייקון כמו באתר הראשי */
+#directory .dir-ico {
+  width: 28px !important;
+  height: 28px !important;
+  display: block !important;
+  flex: 0 0 28px !important;
+  margin-top: 2px;
+  color: #fff;
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* טקסטים בכרטיס */
+#directory .dir-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+#directory .dir-name {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 20px;
+}
+#directory .dir-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ddd;
+}
+#directory .dir-notes {
+  color: #b6b6b6;
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+
+/* כרטיס דף הניהול – גובה מינימלי ואזור פעולות קבוע בתחתית-שמאל */
+.dir-card.dir-card--admin {
+  position: relative;
+  min-height: 200px; /* מגדיל גובה כדי שתמיד יראו פעולות */
+  padding-bottom: 46px; /* מקום לשורת האייקונים */
+}
+.dir-card.dir-card--admin .dir-actions {
+  position: absolute;
+  left: 12px; /* שמאל */
+  bottom: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.admin-modal.admin-modal--open {
+  opacity: 1;
+}
+
+.admin-modal__grid {
+  display: grid;
+  grid-template-columns: 180px 1fr; /* שתי עמודות שוות */
+  gap: 10px 12px;
+  align-items: center;
+}
+.admin-modal__grid input,
+.admin-modal__grid select,
+.admin-modal__grid textarea {
+  width: 100%;
+  max-width: 100%;
+  text-align: right;
+  direction: rtl;
+}
+@media (max-width: 640px) {
+  .admin-modal__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   עיצוב דף מנהל — .admin-skin
+   ========================================= */
+/* ===== Admin skin scope ===== */
+.admin-skin,
+.admin-skin * {
+  box-sizing: border-box;
+}
+.admin-skin {
+  direction: rtl;
+}
+
+/* גוף הדף (Admin only) */
+.admin-skin {
+  margin: 0;
+  font-family: 'Heebo', sans-serif;
+  color: #e9e2d0;
+  background: radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.25), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.25), transparent 80%),
+    linear-gradient(135deg, #20000e, #2b0016, #4a0f2f, #20000e);
+  background-size: cover;
+  background-attachment: fixed;
+  position: relative;
+}
+.admin-skin::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  mix-blend-mode: soft-light;
+  background-size: 180px 180px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23f)" fill="none"/></svg>');
+  z-index: 0;
+}
+.admin-skin::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.015;
+  background: radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.12), transparent 60%), radial-gradient(2px 2px at 70% 60%, rgba(0, 0, 0, 0.15), transparent 60%),
+    radial-gradient(2px 2px at 40% 80%, rgba(255, 255, 255, 0.1), transparent 60%);
+  z-index: 0;
+}
+.admin-skin .admin-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* כותרות — זהב נוצץ */
+.admin-skin .h1,
+.admin-skin h1,
+.admin-skin .h2,
+.admin-skin h2 {
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.45);
+  margin: 0 0 20px;
+  justify-self: center;
+}
+
+/* קישורים */
+.admin-skin a {
+  color: inherit;
+  text-decoration: none;
+}
+.admin-skin a:hover,
+.admin-skin a:focus {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* כרטיסים */
+.admin-skin .card {
+  position: relative;
+  overflow: hidden;
+  margin: 16px 0;
+  padding: 20px;
+  border-radius: 18px;
+  border: none;
+  /* background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.08)); */
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.admin-skin .card::before {
+  content: '';
+  position: absolute;
+  inset: -18% -10% auto -10%;
+  height: 52%;
+  pointer-events: none;
+}
+.admin-skin .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* כפתורים */
+.admin-skin .btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #6e0d20, #4a0014);
+  color: #ffd700;
+  border: 1px solid #d4a017;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease-in-out;
+}
+.admin-skin .btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+.admin-skin .btn:active {
+  transform: translateY(1px);
+}
+.admin-skin .btn--secondary {
+  background: #555;
+  color: #fff;
+  border-color: transparent;
+}
+.admin-skin .btn--danger {
+  background: #a00;
+  color: #fff;
+  border-color: transparent;
+}
+.admin-skin .btn--accent {
+  background: linear-gradient(90deg, #ffd700, #d4a017);
+  color: #2a000b;
+}
+
+/* שדות טופס */
+.admin-skin input,
+.admin-skin textarea,
+.admin-skin select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font: inherit;
+  color: #2a000b;
+  background: #fff;
+}
+.admin-skin input:focus,
+.admin-skin textarea:focus,
+.admin-skin select:focus {
+  outline: 2px solid #ffd700;
+  border-color: #d4a017;
+}
+
+/* רשימות כלליות */
+.admin-skin ul {
+  list-style: disc;
+}
+.admin-skin ul,
+.admin-skin ol {
+  padding-inline-start: 18px;
+  margin: 0;
+}
+
+/* טאבים */
+.admin-skin .nav-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 16px;
+}
+.admin-skin .nav-item {
+  display: flex;
+  align-items: center;
+}
+.admin-skin .nav-item + .nav-item::before {
+  content: '|';
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 10px;
+}
+.admin-skin .nav-item a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  color: #e9e2d0;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.admin-skin .nav-item a:hover {
+  filter: brightness(1.2);
+}
+.admin-skin .nav-item a:active {
+  transform: translateY(1px);
+}
+
+/* בלוקים ייעודיים שהיו במקור */
+.admin-skin #today b,
+.admin-skin .card b {
+  color: #ffd700;
+}
+
+/* לוח/שורות */
+.admin-skin .board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.admin-skin .board-card {
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  position: relative;
+}
+.admin-skin .board-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.admin-skin .board-title {
+  justify-self: center;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 1px rgba(255, 215, 0, 0.6);
+  font-size: 1.1rem;
+  margin: 0 0 20px;
+}
+.admin-skin .board-subtitle {
+  font-weight: 700;
+  color: #ffd700;
+  text-shadow: 0 0 1px rgba(255, 215, 0, 0.5);
+  margin: 6px 0;
+  justify-self: center;
+}
+.admin-skin .board-sep {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.5));
+  margin: 8px 0;
+}
+.admin-skin .board-list {
+  list-style: none;
+  margin-top: 10px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.admin-skin .board-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline; /* ← היה center */
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.admin-skin .board-row__label {
+  font-weight: 700;
+}
+
+.admin-skin .board-row__times {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-skin .board-row__times .first-time {
+  display: inline;
+}
+.admin-skin .board-row__times .more-times {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.admin-skin .board-dots {
+  height: 0;
+  border-bottom: 1.6px dotted currentColor;
+  opacity: 0.55;
+  align-self: baseline;
+  position: relative;
+  top: 0.22em;
+  margin: 0;
+  background: none;
+}
+
+.admin-skin .board-multi {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.admin-skin .slot-pill {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* שורה דו-עמודתית */
+.admin-skin .row2 {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px;
+  align-items: center;
+}
+.admin-skin .row2-label {
+  justify-self: end;
+  font-weight: 800;
+  color: #e9e2d0;
+}
+.admin-skin .row2-body {
+  justify-self: start;
+}
+.admin-skin .row2-item {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 1.15rem;
+}
+.admin-skin .row2-item b {
+  color: #ffd700;
+  font-weight: 800;
+}
+
+/* שבת */
+.admin-skin .shab-board {
+  display: grid;
+  gap: 10px;
+}
+.admin-skin .shab-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) inset;
+}
+.admin-skin .shab-label {
+  font-weight: 700;
+}
+.admin-skin .shab-time {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.admin-skin .shab-dots {
+  height: 0;
+  border-bottom: 1.6px dotted currentColor;
+  opacity: 0.5;
+  align-self: baseline; /* ← היה center */
+  position: relative;
+  top: 0.22em;
+  margin: 0;
+  background: none;
+}
+.admin-skin .shab-time .first-time {
+  display: inline;
+}
+.admin-skin .shab-time .more-times {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.admin-skin .shab-note {
+  margin: 6px 14px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* אזור כניסת מנהל */
+.admin-skin .inline-admin {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.admin-skin .admin-login-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.admin-skin .admin-input--glass {
+  min-width: 230px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #2a000b;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.78));
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+.admin-skin .admin-input--glass:focus {
+  outline: none;
+  border-color: #d4a017;
+  box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.admin-skin .admin-error {
+  color: #ffb7b7;
+  font-size: 13px;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+/* קישורים חשובים (Hover) */
+.admin-skin .qlink:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  transition: all 0.15s ease;
+}
+.admin-skin .qlink:active {
+  transform: translateY(0);
+}
+
+/* רספונסיביות */
+@media (max-width: 640px) {
+  .admin-skin .admin-main {
+    padding: 12px;
+  }
+  .admin-skin .h1,
+  .admin-skin h1 {
+    font-size: 26px;
+  }
+  .admin-skin .h2,
+  .admin-skin h2 {
+    font-size: 20px;
+  }
+}
+
+/* בסיס – עיצוב עגול ללוגואים */
+.corner-logo {
+  background: radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.25), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.25), transparent 80%),
+    linear-gradient(135deg, #20000e, #2b0016, #4a0f2f, #20000e);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 28px; /* ברירת מחדל למסכים גדולים */
+  aspect-ratio: 1 / 1; /* תמיד עיגול */
+  min-width: 160px;
+  min-height: 160px;
+  max-width: 260px;
+  max-height: 260px;
+
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* מיקום ברירת מחדל – שני הצדדים */
+.corner-left {
+  left: min(4vw, 80px);
+  right: auto;
+}
+.corner-right {
+  right: min(4vw, 80px);
+  left: auto;
+}
+
+/* התאמות למסכים צרים יותר מ־2000px */
+@media (max-width: 2000px) {
+  .corner-logo {
+    padding: 14px; /* פחות ריווח פנימי */
+    min-width: 120px;
+    min-height: 120px;
+    max-width: 180px;
+    max-height: 180px;
+  }
+
+  .corner-left,
+  .corner-right {
+    top: 6vh;
+  }
+}
+
+/* מסכים רחבים מאוד – יותר מרווח מלמעלה */
+@media (min-width: 1600px) {
+  .corner-left,
+  .corner-right {
+    top: 10vh; /* יותר למעלה */
+  }
+}
+
+/* מסכים אולטרא-רחבים – עוד יותר ריווח */
+@media (min-width: 2000px) {
+  .corner-left,
+  .corner-right {
+    top: 12vh; /* מוסיף אוויר */
+  }
+  .corner-logo {
+    padding: 32px; /* ריווח פנימי גדול יותר */
+    max-width: 240px;
+    max-height: 240px;
+  }
+}
+
+/* ברירת מחדל למסכים רגילים */
+.hero-banner {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-top: 50px;
+}
+
+@media (max-width: 1400px) {
+  .hero-banner {
+    margin-top: 60px;
+  }
+}
+@media (max-width: 1100px) {
+  .hero-banner {
+    margin-top: 80px;
+  }
+}
+@media (max-width: 900px) {
+  .hero-banner {
+    margin-top: 100px;
+  }
+}
+@media (max-width: 700px) {
+  .hero-banner {
+    margin-top: 100px;
+  }
+}
+@media (max-width: 500px) {
+  .hero-banner {
+    margin-top: 130px;
+  }
+}
+
+/* מבטל החלקה זמנית בעת שחזור המיקום */
+.no-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ===== עיצוב ייעודי למודאל ===== */
+
+/* כפתורים */
+.admin-modal .btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #d4a017;
+  font-weight: 600;
+  background: linear-gradient(180deg, #6e0d20, #4a0014);
+  color: #ffd700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease-in-out;
+}
+.admin-modal .btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+.admin-modal .btn:active {
+  transform: translateY(1px);
+}
+.admin-modal .btn--secondary {
+  background: #555;
+  color: #fff;
+  border-color: transparent;
+}
+.admin-modal .btn--accent {
+  background: linear-gradient(90deg, #ffd700, #d4a017);
+  color: #2a000b;
+}
+
+/* שדות טופס */
+.admin-modal__grid label {
+  font-weight: 700;
+  color: #e9e2d0;
+  margin-top: 4px;
+}
+.admin-modal__grid input,
+.admin-modal__grid select,
+.admin-modal__grid textarea {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font: inherit;
+  color: #2a000b;
+  background: #fff;
+}
+.admin-modal__grid input:focus,
+.admin-modal__grid select:focus,
+.admin-modal__grid textarea:focus {
+  outline: 2px solid #ffd700;
+  border-color: #d4a017;
+}
+
+/* כותרת */
+.admin-modal .h2 {
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+/* ===== Prayers admin cards variants ===== */
+.admin-skin #prayers .card--weekday {
+  /* בורדו בהיר יותר + פס צד זהב דק */
+  background: linear-gradient(135deg, #3b0019, #5a1232);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  position: relative;
+}
+.admin-skin #prayers .card--weekday::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 6px;
+  border-radius: 0 18px 18px 0;
+  background: linear-gradient(180deg, #ffd700, #d4a017);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* שבת/חג – כהה עמוק + הילה זהב עדינה סביב הכותרת */
+.admin-skin #prayers .card--shabbat {
+  background: linear-gradient(135deg, #2a0012, #4a0f2f 45%, #2a0012);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.admin-skin #prayers .card--shabbat .h2 {
+  text-shadow: 0 0 6px rgba(212, 160, 23, 0.45);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+/* שדות בתוך WEEKDAY – רצועות זברה עדינות לשבירת אחידות */
+.admin-skin #prayers .card--weekday label:nth-of-type(odd),
+.admin-skin #prayers .card--weekday textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding-inline: 6px;
+}
+
+/* רשימת בלוקים שבת – ללא card פנימי, רק מסגרת נקייה */
+.admin-skin #prayers .card--shabbat ol > li {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* כותרת אזור שבת – שבב זהב קטן */
+.admin-skin #prayers .card--shabbat input[placeholder='שבת / חג'] {
+  border-color: #d4a017;
+  box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.25);
+}
+
+/* פס עליון דקורטיבי אחיד לכל הכרטיסים בדף זה בלבד */
+.admin-skin #prayers .card::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 14px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* קופסת קובץ בעברית */
+.filebox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* כפתור בצד שמאל */
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.filebox label {
+  margin-inline-end: 8px;
+}
+.filebox__name {
+  margin-inline-start: 25px;
+} /* דוחף את הכפתור שמאלה */
+.filebox button {
+  margin-inline-start: 12px;
+}
+
+.filebox input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.filebox .btn {
+  cursor: pointer;
+  font-size: 18px;
+}
+.filebox__name {
+  color: #e9e2d0;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 8px 12px;
+  border-radius: 10px;
+  min-width: 350px;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* כפתור עריכה צף זהה ל"אנשי קשר" */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.icon-btn--edit {
+  background: #005bbb;
+  color: #fff;
+}
+.icon-btn--edit:hover {
+  background: #0077ff;
+}
+.icon-btn--delete {
+  background: #a00;
+  color: #fff;
+}
+.icon-btn--delete:hover {
+  background: #c33;
+}
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+}
+
+/* מיקום הכפתור בכרטיס (ללא CSS מקומי) */
+.edit-fab {
+  position: sticky;
+  inset-inline-start: 0;
+  bottom: -8px;
+  margin-inline-start: -8px;
+  transform: translateY(-12px);
+  z-index: 5;
+}
+
+/* רקע המודאל + נעילת גלילה – כבר היו */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+}
+body.admin-modal-open {
+  overflow: hidden;
+}
+
+/* מודאל רחב יותר + לוק זכוכית תואם "אנשי קשר" */
+/* המודאל – סופי (רחב + Flex) */
+.admin-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1100;
+
+  min-width: 1000px;
+  max-width: 780px;
+  width: calc(100vw - 64px);
+  max-height: 90vh;
+
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(70, 0, 30, 0.65), rgba(40, 0, 20, 0.55));
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 2px solid #d4a017;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  color: #fff;
+
+  display: flex; /* חשוב */
+  flex-direction: column; /* חשוב */
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .admin-modal {
+    min-width: auto;
+    width: 96vw;
+    padding: 12px;
+  }
+}
+
+/* חשוב: שהסטייל של .admin-skin יחול גם בתוך מודאל שמחוץ לעץ  */
+.admin-modal .board-grid,
+.admin-modal .board-card,
+.admin-modal .board-title,
+.admin-modal .board-subtitle,
+.admin-modal .board-list,
+.admin-modal .board-row,
+.admin-modal .board-row__label,
+.admin-modal .board-row__times,
+.admin-modal .board-multi,
+.admin-modal .slot-pill,
+.admin-modal .row2,
+.admin-modal .row2-label,
+.admin-modal .row2-item,
+.admin-modal .shab-board,
+.admin-modal .shab-row,
+.admin-modal .shab-label,
+.admin-modal .shab-time,
+.admin-modal .shab-dots,
+.admin-modal .shab-note {
+  all: revert;
+}
+.admin-modal .board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.admin-modal .board-card {
+  border-radius: 16px;
+  padding: 16px;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.admin-modal .board-title {
+  justify-self: center;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 1px rgba(255, 215, 0, 0.6);
+  font-size: 1.1rem;
+  margin: 0 0 20px;
+}
+.admin-modal .board-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.admin-modal .board-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.admin-modal .board-row__label {
+  font-weight: 700;
+}
+.admin-modal .board-row__times {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-modal .board-multi {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.admin-modal .slot-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.admin-modal .shab-board {
+  display: grid;
+  gap: 10px;
+}
+.admin-modal .shab-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) inset;
+}
+.admin-modal .shab-label {
+  font-weight: 700;
+}
+.admin-modal .shab-time {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.admin-modal .shab-dots {
+  height: 1px;
+  align-self: center;
+  background-image: radial-gradient(currentColor 0.9px, transparent 1px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  opacity: 0.5;
+}
+.admin-modal .shab-note {
+  margin: 6px 14px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* אזור תוכן גולל בתוך המודאל */
+/* אזור תוכן גולל בתוך המודאל – סופי */
+.admin-modal__scroll {
+  flex: 1; /* ממלא את הגובה הפנוי */
+  min-height: 0; /* חובה כדי שגלילה תעבוד בתוך Flex */
+  overflow: auto;
+  margin-top: 8px;
+}
+
+/* אפשר גלילה בתוך המודאל */
+.admin-modal {
+  max-height: 95vh; /* מוגבל לגובה חלון */
+  overflow: auto; /* גלילה פנימית */
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px; /* מקום לכפתורים */
+}
+
+/* כפתורי שמירה/ביטול תמיד נראים */
+.admin-modal__actions {
+  position: sticky;
+  bottom: 0;
+  /* background: linear-gradient(180deg, rgba(32, 0, 14, 0), rgba(32, 0, 14, 0.35)), transparent; */
+  padding-top: 8px;
+  margin-top: 12px;
+  /* backdrop-filter: blur(4px); */
+  /* קו עליון עדין */
+  border-top: 1px solid rgba(212, 160, 23, 0.35);
+  align-self: center;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ===== מודאל – קבל את כל ה־skin של admin ===== */
+
+/* טפסים בתוך המודאל */
+.admin-modal input,
+.admin-modal textarea,
+.admin-modal select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font: inherit;
+  color: #2a000b;
+  background: #fff;
+}
+.admin-modal input:focus,
+.admin-modal textarea:focus,
+.admin-modal select:focus {
+  outline: 2px solid #ffd700;
+  border-color: #d4a017;
+}
+
+/* כרטיסים בתוך המודאל – כמו ב־admin-skin */
+.admin-modal .card {
+  position: relative;
+  overflow: hidden;
+  margin: 16px 0;
+  padding: 20px;
+  border-radius: 18px;
+  border: none;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.admin-modal .card::before {
+  content: '';
+  position: absolute;
+  inset: -18% -10% auto -10%;
+  height: 52%;
+  pointer-events: none;
+}
+.admin-modal .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* וריאנטים של הכרטיסים כמו ב"אנשי קשר" */
+.admin-modal #prayers .card--weekday {
+  background: linear-gradient(135deg, #3b0019, #5a1232);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.admin-modal #prayers .card--weekday::after {
+  background: linear-gradient(180deg, #ffd700, #d4a017);
+  width: 6px;
+  inset: 0 0 0 auto;
+  border-radius: 0 18px 18px 0;
+}
+.admin-modal #prayers .card--shabbat {
+  background: linear-gradient(135deg, #2a0012, #4a0f2f 45%, #2a0012);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.admin-modal #prayers .card--shabbat .h2 {
+  text-shadow: 0 0 6px rgba(212, 160, 23, 0.45);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+/* רשימות/שורות שבת/לוח – אותו סטייל כמו קודם (אם טרם הוספת – השאר כפי שהוספנו כבר) */
+
+/* —— תיקון יישור סטייל הודעת ימי חול ב-admin —— */
+.admin-skin .time-pill {
+  min-width: 160px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.admin-skin .time-label {
+  font-weight: 700;
+  font-size: 20px;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.admin-skin .time-value {
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+}
+
+/* יישור הצללה לכל רכיבי "ימי חול" בדף הניהול */
+.admin-skin #board-admin .board-row,
+.admin-skin #board-admin .time-pill {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* רצוי גם רקע ועיגול לפילז הקטנים */
+/* .admin-skin #board-admin .slot-pill {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+} */
+
+/* ===== Public: Community ===== */
+.public-root #community .filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.public-root #community .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.public-root #community .c-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px;
+  background: linear-gradient(135deg, #2b0016, #5a1232);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+.public-root #community .c-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.public-root #community .c-title {
+  margin: 0 0 6px;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.public-root #community .c-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.public-root #community .tag {
+  color: #ffd700;
+  font-weight: 800;
+}
+.public-root #community .meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  opacity: 0.9;
+}
+.public-root #community .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ===== Admin: Community ===== */
+.admin-skin #community-admin .filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.admin-skin #community-admin .adm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin-skin #community-admin .adm-table th,
+.admin-skin #community-admin .adm-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px;
+}
+.admin-skin #community-admin .adm-table td.actions {
+  white-space: nowrap;
+}
+
+/* זהב + גודל בסיסי */
+.swiper-button-prev,
+.swiper-button-next {
+  --swiper-navigation-color: #d4a017; /* זהב */
+  --swiper-navigation-size: 48px; /* גדול מעט יותר */
+  transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
+  filter: drop-shadow(0 0 2px rgba(212, 160, 23, 0.4)); /* “עיבוי” קל */
+}
+
+/* הובר: יותר גדול ובהיר */
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  color: #ffd24d; /* זהב בהיר */
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 6px rgba(255, 210, 77, 0.55));
+}

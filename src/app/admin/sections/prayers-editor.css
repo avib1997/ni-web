@@ -1,0 +1,111 @@
+/* file: src/app/admin/sections/prayers-editor.css */
+body.admin-modal-open {
+  overflow: hidden;
+}
+
+.pe-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+.pe-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(4px);
+}
+.pe-container {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.pe-modal {
+  width: min(1200px, 96vw);
+  height: min(90vh, 980px);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pe-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.pe-title {
+  font-weight: 800;
+  font-size: 18px;
+}
+.pe-status {
+  font-size: 12px;
+  color: #16a34a;
+  margin-inline-end: 8px;
+}
+
+.pe-body {
+  display: grid;
+  grid-template-columns: 240px 1fr 320px;
+  gap: 12px;
+  padding: 12px;
+  height: 100%;
+  overflow: hidden;
+}
+.pe-aside,
+.pe-preview {
+  overflow: auto;
+}
+.pe-main {
+  overflow: auto;
+}
+
+.pe-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+}
+.pe-card__title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: #0ea5e9;
+  color: #fff;
+  font-weight: 800;
+}
+.btn--ghost {
+  background: #fff;
+  color: #111;
+  border-color: #e5e7eb;
+}
+.btn--light {
+  background: #f8fafc;
+  color: #111;
+}
+
+.pe-preview__head {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.pe-preview__card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+}
