@@ -90,8 +90,13 @@ export default function TodayTimes() {
           solarNoon: d.times?.chatzot || d.times?.solarNoon,
           sunset: d.times?.sunset,
           minchaGedola: d.times?.minchaGedola,
-          sofShma: d.times?.sofZmanShmaMGA || d.times?.sofZmanShmaGRA,
-          sofTfila: d.times?.sofZmanTfillaMGA || d.times?.sofZmanTfillaGRA,
+
+          // סוף זמן קריאת שמע – קודם גר״א (sofZmanShma), אחר כך נפילה למ״גא אם חסר
+          sofShma: d.times?.sofZmanShma || d.times?.sofZmanShmaGRA || d.times?.sofZmanShmaMGA,
+
+          // אם גם סוף זמן תפילה אתה רוצה לפי גר״א – שנה גם כאן:
+          sofTfila: d.times?.sofZmanTfilla || d.times?.sofZmanTfillaGRA || d.times?.sofZmanTfillaMGA,
+
           tzeit6: d.times?.tzeit7083deg || d.times?.beinHaShmashos
         })
       } catch {
