@@ -47,10 +47,7 @@ export default function ScrollLeftCredit() {
             opacity: 0.85,
             lineHeight: 1.3
           }}
-        >
-          <span style={{ display: 'block' }}>רוצה שגם</span>
-          <span style={{ display: 'block' }}>העסק שלך יופיע כאן?</span>
-        </div>
+        ></div>
 
         <div
           style={{
@@ -75,8 +72,6 @@ export default function ScrollLeftCredit() {
             opacity: 0.85
           }}
         >
-          חשיפה. חיבור. תמיכה הדדית.
-          <br />
           לחץ כאן לפרטים
         </div>
         <div

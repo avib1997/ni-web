@@ -1,18 +1,35 @@
-/* file: src/app/globals.css */
+:root {
+  --fs-xs: clamp(0.75rem, 0.9vw, 0.9rem);
+  --fs-sm: clamp(0.85rem, 1.1vw, 1.05rem);
+  --fs-md: clamp(1rem, 1.3vw, 1.25rem);
+  --fs-lg: clamp(1.3rem, 2vw, 1.8rem);
+  --fs-xl: clamp(1.8rem, 3vw, 2.5rem);
+  --fs-hero: clamp(2.5rem, 5vw, 4rem);
+}
+
 * {
   box-sizing: border-box;
 }
+
 html {
   direction: rtl;
   scroll-behavior: smooth;
 }
+
 body {
   margin: 0;
-  font-family: var(--font-frank), 'Heebo', sans-serif;
+  font-family: var(--font-frank), serif;
   position: relative;
 }
 
-/* שכבת רעש עדין (גלובלית – עדין מאוד) */
+html,
+body,
+body *,
+body *::before,
+body *::after {
+  font-family: var(--font-frank), serif !important;
+}
+
 body::before {
   content: '';
   position: fixed;
@@ -20,10 +37,11 @@ body::before {
   pointer-events: none;
   opacity: 0.028;
   mix-blend-mode: soft-light;
-  background-size: 180px 180px;
+  background-size: 16.875rem 16.875rem;
   font-family: var(--font-frank), 'Heebo', sans-serif;
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23f)" fill="none"/></svg>');
 }
+
 body::after {
   content: '';
   position: fixed;
@@ -31,56 +49,69 @@ body::after {
   pointer-events: none;
   opacity: 0.015;
   font-family: var(--font-frank), 'Heebo', sans-serif;
-  background: radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.12), transparent 60%), radial-gradient(2px 2px at 70% 60%, rgba(0, 0, 0, 0.15), transparent 60%),
+  background:
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.12), transparent 60%), radial-gradient(2px 2px at 70% 60%, rgba(0, 0, 0, 0.15), transparent 60%),
     radial-gradient(2px 2px at 40% 80%, rgba(255, 255, 255, 0.1), transparent 60%);
 }
+
 body::before,
 body::after {
   z-index: 0;
 }
+
 .main-layer {
   position: relative;
   z-index: 1;
 }
 
-/* קישורים (גלובלי) */
 a {
   color: inherit;
   text-decoration: none;
 }
+
 a:hover,
 a:focus {
   text-decoration: underline;
   outline: none;
 }
 
-/* רשימות (גלובלי) */
 ul {
   list-style: disc;
 }
+
 ul,
 ol {
-  padding-inline-start: 18px;
+  padding-inline-start: 1.6875rem;
   margin: 0;
 }
 
-/* רספונסיביות (גלובלי) */
 @media (max-width: 640px) {
-  .public-root main,
-  .admin-root main {
-    padding: 12px;
-  }
   .public-root .h1,
   .public-root h1 {
-    font-size: 26px;
+    font-size: clamp(1.9rem, 2.2vw, 2.7rem);
   }
+
   .public-root .h2,
   .public-root h2 {
-    font-size: 20px;
+    font-size: clamp(1.5rem, 1.8vw, 2.2rem);
+  }
+
+  .public-root main {
+    max-width: 100%;
+    padding: 0.85rem 0.7rem 1.1rem;
+  }
+
+  .public-root .card {
+    margin: 0.85rem 0;
+    padding: 0.9rem 0.7rem;
+  }
+
+  .public-root .card::after {
+    --card-inner-line-offset: 0.48rem;
+    --notch-radius: 12px;
   }
 }
 
-/* כותרות זהב נוצץ גלובליות */
 .h1,
 .h2 {
   font-family: var(--font-frank), 'Heebo', sans-serif;
@@ -91,33 +122,151 @@ ol {
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 4px rgba(255, 215, 0, 0.45);
 }
-/* ===========================
-   ציבורי — .public-root
-   =========================== */
 
-/* רקע קטיפה בורדו (ציבורי בלבד) */
-.public-root body,
+/* old */
+/* .public-root body,
 .public-root {
   color: #e9e2d0;
   font-family: var(--font-frank), 'Heebo', sans-serif;
-}
+} */
+
+.public-root body,
 .public-root {
-  background: radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.25), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.25), transparent 80%),
-    linear-gradient(135deg, #20000e, #2b0016, #4a0f2f, #20000e);
-  background-size: cover;
-  background-attachment: fixed;
+  color: var(--public-text);
+  font-family: var(--font-frank), 'Heebo', sans-serif;
 }
 
-/* מבנה עמוד ציבורי */
+/* old */
+/* .public-root {
+  position: relative;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.18), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.2), transparent 80%),
+    linear-gradient(180deg, #1b1622 0%, #2b0016 18%, #4a0f2f 52%, #3a0622 76%, #240012 100%);
+} */
+
+.public-root .h2.board-main-title,
+.public-root h2.board-main-title {
+  font-size: clamp(1.35rem, 3.2vw, 2.9rem);
+  line-height: 1.05;
+  font-weight: 900;
+  color: #2c4466;
+  -webkit-text-fill-color: #2c4466;
+  background: none;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 0 rgba(15, 28, 48, 0.16);
+}
+
+.public-root {
+  --public-bg: #0d1b2f;
+  --public-bg-soft: #162742;
+  --public-surface: #f3ecdc;
+  --public-surface-2: #e7ddca;
+  --public-text: #1d2f4a;
+  --public-text-muted: #5a6880;
+  --public-accent: #c7a55b;
+  --public-accent-soft: #e6d7b8;
+  --public-line: #d2be94;
+
+  position: relative;
+  padding-bottom: min(38vw, 820px);
+  background:
+    url('/end.png') bottom center / 100% auto no-repeat,
+    radial-gradient(circle at 25% 20%, rgba(173, 186, 208, 0.12), transparent 70%),
+    radial-gradient(circle at 70% 80%, rgba(214, 197, 154, 0.08), transparent 80%),
+    linear-gradient(180deg, var(--public-bg) 0%, var(--public-bg-soft) 18%, #1a2d49 52%, #13233a 76%, var(--public-bg) 100%);
+}
+
+.public-root::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: min(110vw, 1800px);
+  background: url('/start.png') top center / 100% auto no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.public-root::after {
+  content: '';
+  position: absolute;
+  inset: min(23vw, 1600px) 0 0 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(
+        180deg,
+        rgba(239, 232, 217, 0) 0%,
+        rgba(233, 225, 208, 0.82) 2%,
+        rgba(217, 208, 191, 0.98) 14%,
+        rgba(206, 196, 177, 0.95) 84%,
+        rgba(172, 182, 205, 0.62) 94%,
+        rgba(120, 134, 164, 0.18) 100%
+      )
+      left 2.3vw top / 25px 100% no-repeat,
+    linear-gradient(
+        180deg,
+        rgba(239, 232, 217, 0) 0%,
+        rgba(233, 225, 208, 0.82) 2%,
+        rgba(217, 208, 191, 0.98) 14%,
+        rgba(206, 196, 177, 0.95) 84%,
+        rgba(172, 182, 205, 0.62) 94%,
+        rgba(120, 134, 164, 0.18) 100%
+      )
+      right 2.3vw top / 25px 100% no-repeat;
+}
+
+@media (max-width: 640px) {
+  .public-root::before {
+    left: 50%;
+    inset: 0 auto auto 50%;
+    width: 100vw;
+    height: min(108vw, 700px);
+    transform: translateX(-50%);
+    background-position: top center;
+    background-size: auto 100%;
+  }
+
+  .public-root::after {
+    display: none;
+  }
+}
+
+.public-root .main-layer {
+  position: relative;
+  z-index: 1;
+}
+
 .public-root main {
-  max-width: 980px;
+  max-width: 75%;
   margin: 0 auto;
-  padding: 16px;
+  padding: 1.5rem;
 }
 
-/* כותרות זהב נוצץ (ציבורי) */
+/* =========================
+   H1 – ראשי (הכי דומיננטי)
+   ========================= */
+/* old */
 .public-root .h1,
-.public-root h1,
+.public-root h1 {
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.45);
+  margin: 0 0 1.875rem;
+  justify-self: center;
+  font-size: clamp(2.2rem, 3.2vw, 3rem);
+  line-height: 1.15;
+}
+
+/* =========================
+   H2 – כותרת משנית
+   ========================= */
+/* old */
 .public-root .h2,
 .public-root h2 {
   font-family: var(--font-frank), 'Heebo', sans-serif;
@@ -126,29 +275,49 @@ ol {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 4px rgba(255, 215, 0, 0.45);
-  margin: 0 0 20px;
+  text-shadow: 0 0 4px rgba(255, 215, 0, 0.35);
+  margin: 0 0 1.5rem;
   justify-self: center;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  line-height: 1.2;
 }
 
-/* כרטיסים — ציבורי */
-.public-root .card {
+/* =========================
+   (אופציונלי) H3 – אם תרצה
+   ========================= */
+.public-root .h3,
+.public-root h3 {
+  font-family: var(--font-frank), 'Heebo', sans-serif;
+  font-weight: 700;
+  color: #ffd700;
+  margin: 0 0 1.2rem;
+
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  line-height: 1.25;
+}
+
+/* old */
+/* .public-root .card {
+  width: 100%;
   position: relative;
   overflow: hidden;
-  margin: 16px 0;
-  padding: 20px;
+  margin: 1.5rem 0;
+  padding: 1.875rem;
   border-radius: 18px;
   border: none;
-  background: radial-gradient(circle at 25% 20%, rgba(140, 20, 60, 0.35), transparent 70%), radial-gradient(circle at 70% 80%, rgba(100, 0, 40, 0.35), transparent 80%),
+  background:
+    radial-gradient(circle at 25% 20%, rgba(140, 20, 60, 0.35), transparent 70%), radial-gradient(circle at 70% 80%, rgba(100, 0, 40, 0.35), transparent 80%),
     linear-gradient(135deg, #2b0016, #4a0f2f, #6b1f45, #2b0016);
-
   background-size: 200% 200%;
   animation: velvetShift 15s ease infinite;
-
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -2px 12px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -2px 12px rgba(0, 0, 0, 0.3);
   color: #fff;
-}
-.public-root .card::before {
+} 
+
+/* .public-root .card::before {
   content: '';
   position: absolute;
   inset: -20% -10% auto -10%;
@@ -156,18 +325,225 @@ ol {
   background: radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.07) 40%, transparent 100%);
   pointer-events: none;
 }
+
 .public-root .card::after {
   content: '';
   position: absolute;
   inset: 0;
-  padding: 1px;
+  padding: 0.09375rem;
   border-radius: inherit;
   background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
   pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+} */
+
+/* מרים את כל התוכן (טקסט, כפתורים, תמונות) מעל הרקעים והמסגרות */
+.public-root .card > * {
+  position: relative;
+  z-index: 10;
+}
+
+.public-root .card {
+  /* === המשתנים המקוריים שלך === */
+  --card-notch-outer: 1.1rem;
+  --card-border-width: 0.1rem;
+  --card-notch-inner: calc(var(--card-notch-outer) - var(--card-border-width));
+  --card-shell: #213a5a;
+  --card-shell-line: #b9af98;
+  --card-fill: #f3eedf;
+  --card-fill-2: #ebe4d2;
+  --card-ink: #213a5a;
+
+  /* === משתנים חדשים לקו החיצוני === */
+  --outer-line-color: #31496b; /* צבע הקו החיצוני (תשנה למה שתרצה) */
+  --outer-line-width: 1.6px; /* עובי הקו החיצוני */
+
+  width: 100%;
+  position: relative;
+  overflow: visible;
+  margin: 1.5rem 0;
+  padding: calc(1.875rem + var(--card-border-width));
+  border: none;
+  color: var(--card-ink);
+
+  /* === כאן מצויר הקו החיצוני מעל הרקע הכללי === */
+  background:
+    /* 1. קווים אופקיים (למעלה ולמטה) */
+    linear-gradient(var(--outer-line-color), var(--outer-line-color)) top 0 left var(--card-notch-outer) / calc(100% - (var(--card-notch-outer) * 2)) var(--outer-line-width) no-repeat,
+    linear-gradient(var(--outer-line-color), var(--outer-line-color)) bottom 0 left var(--card-notch-outer) / calc(100% - (var(--card-notch-outer) * 2)) var(--outer-line-width) no-repeat,
+    /* 2. קווים אנכיים (ימין ושמאל) */ linear-gradient(var(--outer-line-color), var(--outer-line-color)) top var(--card-notch-outer) left 0 / var(--outer-line-width)
+      calc(100% - (var(--card-notch-outer) * 2)) no-repeat,
+    linear-gradient(var(--outer-line-color), var(--outer-line-color)) top var(--card-notch-outer) right 0 / var(--outer-line-width) calc(100% - (var(--card-notch-outer) * 2)) no-repeat,
+    /* 3. פינות - מצוירות בדיוק על שפת החיתוך (מבחוץ פנימה) */
+    radial-gradient(
+        circle at 0 0,
+        transparent calc(var(--card-notch-outer) - 0.5px),
+        var(--outer-line-color) var(--card-notch-outer),
+        var(--outer-line-color) calc(var(--card-notch-outer) + var(--outer-line-width)),
+        transparent calc(var(--card-notch-outer) + var(--outer-line-width) + 0.5px)
+      )
+      top left no-repeat,
+    radial-gradient(
+        circle at 100% 0,
+        transparent calc(var(--card-notch-outer) - 0.5px),
+        var(--outer-line-color) var(--card-notch-outer),
+        var(--outer-line-color) calc(var(--card-notch-outer) + var(--outer-line-width)),
+        transparent calc(var(--card-notch-outer) + var(--outer-line-width) + 0.5px)
+      )
+      top right no-repeat,
+    radial-gradient(
+        circle at 0 100%,
+        transparent calc(var(--card-notch-outer) - 0.5px),
+        var(--outer-line-color) var(--card-notch-outer),
+        var(--outer-line-color) calc(var(--card-notch-outer) + var(--outer-line-width)),
+        transparent calc(var(--card-notch-outer) + var(--outer-line-width) + 0.5px)
+      )
+      bottom left no-repeat,
+    radial-gradient(
+        circle at 100% 100%,
+        transparent calc(var(--card-notch-outer) - 0.5px),
+        var(--outer-line-color) var(--card-notch-outer),
+        var(--outer-line-color) calc(var(--card-notch-outer) + var(--outer-line-width)),
+        transparent calc(var(--card-notch-outer) + var(--outer-line-width) + 0.5px)
+      )
+      bottom right no-repeat,
+    /* 4. הרקע המקורי שלך! יושב כשכבה אחרונה מתחת לקווים */ linear-gradient(180deg, var(--card-shell), #cfc5ae);
+
+  filter: drop-shadow(0 0.5rem 1rem rgba(7, 16, 30, 0.28)) drop-shadow(0 0.12rem 0.25rem rgba(0, 0, 0, 0.32));
+
+  /* === חיתוך המסכה (Mask) המקורי נשאר ללא שינוי === */
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--card-notch-outer), #000 calc(var(--card-notch-outer) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--card-notch-outer), #000 calc(var(--card-notch-outer) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--card-notch-outer), #000 calc(var(--card-notch-outer) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--card-notch-outer), #000 calc(var(--card-notch-outer) + 0.5px));
+  -webkit-mask-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  -webkit-mask-size: 51% 51%;
+  -webkit-mask-repeat: no-repeat;
+
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--card-notch-outer), #000 calc(var(--card-notch-outer) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--card-notch-outer), #000 calc(var(--card-notch-outer) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--card-notch-outer), #000 calc(var(--card-notch-outer) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--card-notch-outer), #000 calc(var(--card-notch-outer) + 0.5px));
+  mask-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+}
+
+.public-root .card::before {
+  content: '';
+  position: absolute;
+  inset: var(--card-border-width);
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 18%), linear-gradient(135deg, var(--card-fill), var(--card-fill-2));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 0 1.4rem rgba(36, 52, 77, 0.05);
+
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--card-notch-inner), #000 calc(var(--card-notch-inner) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--card-notch-inner), #000 calc(var(--card-notch-inner) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--card-notch-inner), #000 calc(var(--card-notch-inner) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--card-notch-inner), #000 calc(var(--card-notch-inner) + 0.5px));
+  -webkit-mask-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  -webkit-mask-size: 51% 51%;
+  -webkit-mask-repeat: no-repeat;
+
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--card-notch-inner), #000 calc(var(--card-notch-inner) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--card-notch-inner), #000 calc(var(--card-notch-inner) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--card-notch-inner), #000 calc(var(--card-notch-inner) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--card-notch-inner), #000 calc(var(--card-notch-inner) + 0.5px));
+  mask-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+}
+
+.public-root .card::after {
+  /* === 1. מיקום הכללי של המסגרת הפנימית === */
+  --card-inner-line-offset: 0.76rem; /* המרחק של כל המסגרת מהקצה של הכרטיס */
+
+  /* === 2. לוח הבקרה של המסגרת (שחק עם אלה) === */
+  --notch-radius: 18px; /* גודל הביס - קובע בדיוק איפה הקו נחתך ומתעגל */
+  --line-color: #31496b; /* צבע הפס (כחול עמוק) */
+  --line-thickness: 1.6px; /* עובי הפס */
+
+  content: '';
+  position: absolute;
+  inset: var(--card-inner-line-offset);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
+
+  /* איפוס כדי ששום מסגרת ישנה לא תפריע */
+  border: none;
+  border-radius: 0;
+
+  background:
+    /* === קווים אופקיים (למעלה ולמטה) === */
+    /* קו עליון: מתחיל אחרי הרדיוס השמאלי, נמתח עד לפני הרדיוס הימני */
+    linear-gradient(var(--line-color), var(--line-color)) top 0 left var(--notch-radius) / calc(100% - (var(--notch-radius) * 2)) var(--line-thickness) no-repeat,
+    /* קו תחתון */ linear-gradient(var(--line-color), var(--line-color)) bottom 0 left var(--notch-radius) / calc(100% - (var(--notch-radius) * 2)) var(--line-thickness) no-repeat,
+    /* === קווים אנכיים (ימין ושמאל) === */ /* קו שמאלי: מתחיל מתחת לרדיוס העליון, נגמר מעל הרדיוס התחתון */ linear-gradient(var(--line-color), var(--line-color)) top var(--notch-radius) left 0 /
+      var(--line-thickness) calc(100% - (var(--notch-radius) * 2)) no-repeat,
+    /* קו ימני */ linear-gradient(var(--line-color), var(--line-color)) top var(--notch-radius) right 0 / var(--line-thickness) calc(100% - (var(--notch-radius) * 2)) no-repeat,
+    /* === 4 הפינות (הביסים) === */
+    radial-gradient(
+        circle at 0 0,
+        transparent calc(var(--notch-radius) - var(--line-thickness)),
+        var(--line-color) calc(var(--notch-radius) - var(--line-thickness) + 0.5px),
+        var(--line-color) var(--notch-radius),
+        transparent calc(var(--notch-radius) + 0.5px)
+      )
+      top left no-repeat,
+    radial-gradient(
+        circle at 100% 0,
+        transparent calc(var(--notch-radius) - var(--line-thickness)),
+        var(--line-color) calc(var(--notch-radius) - var(--line-thickness) + 0.5px),
+        var(--line-color) var(--notch-radius),
+        transparent calc(var(--notch-radius) + 0.5px)
+      )
+      top right no-repeat,
+    radial-gradient(
+        circle at 0 100%,
+        transparent calc(var(--notch-radius) - var(--line-thickness)),
+        var(--line-color) calc(var(--notch-radius) - var(--line-thickness) + 0.5px),
+        var(--line-color) var(--notch-radius),
+        transparent calc(var(--notch-radius) + 0.5px)
+      )
+      bottom left no-repeat,
+    radial-gradient(
+        circle at 100% 100%,
+        transparent calc(var(--notch-radius) - var(--line-thickness)),
+        var(--line-color) calc(var(--notch-radius) - var(--line-thickness) + 0.5px),
+        var(--line-color) var(--notch-radius),
+        transparent calc(var(--notch-radius) + 0.5px)
+      )
+      bottom right no-repeat;
 }
 
 @keyframes velvetShift {
@@ -182,76 +558,234 @@ ol {
   }
 }
 
-/* כפתורים — ציבורי */
-.public-root .btn {
+/* old */
+/* .public-root .btn {
   display: inline-block;
-  padding: 10px 16px;
+  padding: 0.9375rem 1.5rem;
   border-radius: 10px;
   background: linear-gradient(180deg, #6e0d20, #4a0014);
   color: #ffd700;
-  border: 1px solid #d4a017;
+  border: 0.09375rem solid #d4a017;
   font-weight: 600;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   transition: all 0.2s ease-in-out;
 }
+
 .public-root .btn--secondary {
   background: #555;
   color: #fff;
 }
+
 .public-root .btn--danger {
   background: #a00;
   color: #fff;
 }
+
 .public-root .btn--accent {
   background: linear-gradient(90deg, #ffd700, #d4a017);
   color: #2a000b;
-}
-.public-root .btn:hover {
-  filter: brightness(1.2);
-  transform: translateY(-1px);
-}
-.public-root .btn:active {
-  transform: translateY(1px);
+  font-size: 1.5rem;
+  padding: 0.5rem 1.5rem;
+} */
+
+/* לוח הבקרה עבור הכפתור - צבעי בז' וחום יוקרתיים */
+.public-root .btn {
+  /* === לוח צבעים מעודכן === */
+  --btn-bg-top: #eadcc4; /* בז' בהיר וחם (למעלה) */
+  --btn-bg-bottom: #c4ae8d; /* חום-בז' עמוק ועשיר (למטה) */
+  --btn-line-color: #362215; /* פס פנימי בצבע חום-קפה עמוק מאוד */
+
+  --btn-notch: 10px; /* גודל המגרעת */
+  --btn-inset: 3.5px; /* מרווח הפס מהקצה */
+  --btn-line-width: 1.5px; /* עובי הפס */
+
+  border-radius: 0;
+
+  /* יצירת צורת מגרעת מטאלית מדויקת */
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent 0.5rem, #000 0.55rem), radial-gradient(circle at 100% 0, transparent 0.5rem, #000 0.55rem),
+    radial-gradient(circle at 0 100%, transparent 0.5rem, #000 0.55rem), radial-gradient(circle at 100% 100%, transparent 0.5rem, #000 0.55rem);
+  -webkit-mask-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  -webkit-mask-size: 51% 51%;
+  -webkit-mask-repeat: no-repeat;
+
+  mask-image:
+    radial-gradient(circle at 0 0, transparent 0.5rem, #000 0.55rem), radial-gradient(circle at 100% 0, transparent 0.5rem, #000 0.55rem),
+    radial-gradient(circle at 0 100%, transparent 0.5rem, #000 0.55rem), radial-gradient(circle at 100% 100%, transparent 0.5rem, #000 0.55rem);
+  mask-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+
+  /* גבול חיצוני בהיר להבלטה */
+  border: 0.09375rem solid rgba(255, 255, 255, 0.6);
+
+  /* יישום צבעי הבז'-חום החדשים */
+  background: linear-gradient(180deg, var(--btn-bg-top), var(--btn-bg-bottom));
+  color: #2a1a0e; /* טקסט בחום כהה עמוק, משתלב מושלם עם הבז' */
+
+  font-weight: 800;
+  font-size: 1.25rem;
+  padding: 0.6rem 2.2rem;
+
+  /* הברקות חמות יותר */
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.28),
+    inset 0 2px 2px rgba(255, 255, 255, 0.4),
+    /* הברקה עליונה רכה */ inset 0 -2px 4px rgba(70, 45, 25, 0.2); /* צל פנימי חום */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+  margin: 1.5rem 0;
+  cursor: pointer;
+  direction: rtl;
 }
 
-/* טפסים — ציבורי */
+/* === ציור הפס הפנימי התואם === */
+.public-root .btn::before {
+  content: '';
+  position: absolute;
+  inset: 0.25rem;
+  z-index: 0;
+  pointer-events: none;
+
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent 0.25rem, #000 0.3rem), radial-gradient(circle at 100% 0, transparent 0.25rem, #000 0.3rem),
+    radial-gradient(circle at 0 100%, transparent 0.25rem, #000 0.3rem), radial-gradient(circle at 100% 100%, transparent 0.25rem, #000 0.3rem);
+  -webkit-mask-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  -webkit-mask-size: 51% 51%;
+  -webkit-mask-repeat: no-repeat;
+
+  mask-image:
+    radial-gradient(circle at 0 0, transparent 0.25rem, #000 0.3rem), radial-gradient(circle at 100% 0, transparent 0.25rem, #000 0.3rem),
+    radial-gradient(circle at 0 100%, transparent 0.25rem, #000 0.3rem), radial-gradient(circle at 100% 100%, transparent 0.25rem, #000 0.3rem);
+  mask-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+
+  /* יישום הצבע החום העמוק לפס הפנימי */
+  border: 1.5px solid var(--btn-line-color);
+  background: transparent;
+}
+
+/* אפקט במעבר עכבר (Hover) */
+.public-root .btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(70, 45, 25, 0.2);
+}
+
+/* אפקט בלחיצה (Active) */
+.public-root .btn:active {
+  filter: brightness(0.95);
+  transform: translateY(1px);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 2px 4px rgba(70, 45, 25, 0.25);
+}
+
+/* === עדכון הכפתורים המיוחדים (Modifiers) מהקוד הקיים שלך === */
+.public-root .btn--danger {
+  /* רקע אדום מהקוד הקיים, אבל עכשיו הוא מעובד לפי הצורה החדשה והמדויקת */
+  background: linear-gradient(180deg, #991b1b, #7f1d1d);
+  color: #fff;
+}
+
+/* דוגמה לעדכון הכפתור הבהיר (image_19.png) לפי המבנה המדויק החדש */
+.public-root .btn--secondary {
+  /* רקע שמנת מהכרטיסים */
+  background: linear-gradient(180deg, #f3eedf, #ebe4d2);
+  color: #1a1a1a; /* טקסט שחור מדויק */
+}
+/* הפס הפנימי לכפתור הבהיר (secondary) צריך להיות כהה, לפי התמונה */
+.public-root .btn--secondary::before {
+  border-color: rgba(33, 58, 90, 0.5); /* פס פנימי כהה שעוקב */
+}
+
+.public-root .btn--danger {
+  background: linear-gradient(180deg, #991b1b, #7f1d1d);
+  color: #fff;
+}
+
+.public-root .btn--accent {
+  background: linear-gradient(90deg, var(--public-accent), var(--public-accent-soft));
+  color: var(--public-bg);
+  font-size: 1.5rem;
+  padding: 0.5rem 1.5rem;
+}
+
+.public-root .btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-0.09375rem);
+}
+
+.public-root .btn:active {
+  transform: translateY(0.09375rem);
+}
+
 .public-root input,
 .public-root textarea,
 .public-root select {
-  padding: 10px;
+  padding: 0.9375rem;
   border-radius: 10px;
-  border: 1px solid #ddd;
+  border: 0.09375rem solid #ddd;
   font: inherit;
   color: #2a000b;
   background: #fff;
 }
+
 .public-root input:focus,
 .public-root textarea:focus,
 .public-root select:focus {
-  outline: 2px solid #ffd700;
+  outline: 0.1875rem solid #ffd700;
   border-color: #d4a017;
 }
 
-/* ניווט עליון — ציבורי */
 .public-root .nav-tabs {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 20px;
-  margin: 0 0 16px;
+  gap: 1.875rem;
+  margin: 0 0 1.5rem;
 }
+
 .public-root .nav-item {
   display: flex;
   align-items: center;
 }
+
 .public-root .nav-item + .nav-item::before {
   content: '|';
   color: rgba(255, 255, 255, 0.5);
-  margin: 0 10px;
+  margin: 0 0.9375rem;
 }
+
+/* old 
 .public-root .nav-item a {
   display: inline-block;
-  padding: 8px 14px;
+  padding: 0.75rem 1.3125rem;
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
   backdrop-filter: blur(10px) saturate(160%);
@@ -259,68 +793,118 @@ ol {
   color: #e9e2d0;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.08s ease, filter 0.15s ease;
+  transition:
+    transform 0.08s ease,
+    filter 0.15s ease;
+}*/
+
+.public-root .nav-item a {
+  display: inline-block;
+  padding: 0.75rem 1.3125rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--public-surface-2), var(--public-bg));
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  color: var(--public-text);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.08s ease,
+    filter 0.15s ease;
 }
+
 .public-root .nav-item a:hover {
   filter: brightness(1.2);
 }
+
 .public-root .nav-item a:active {
-  transform: translateY(1px);
+  transform: translateY(0.09375rem);
 }
 
 .public-root .single-time {
-  /* העיצוב שלך למניין יחיד */
-  padding: 4px 10px;
+  padding: clamp(0.3rem, 0.55vw, 0.375rem) clamp(0.75rem, 1.2vw, 0.9375rem);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
   font-weight: 800;
 }
 
-/* === זמני היום (גרסה קבועה 4x2) — מבודד מקומות אחרים === */
 .public-root .times-wrap--grid8 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(2, auto);
-  gap: 20px;
+  gap: clamp(0.95rem, 1.6vw, 1.875rem);
   justify-items: center;
   align-items: stretch;
-  margin-top: 12px;
+  margin-top: clamp(0.65rem, 1.2vw, 1.125rem);
 }
 
-/* קובייה – שליטה מלאה בריווחים */
 .public-root .times-wrap--grid8 .time-pill {
   width: 100%;
-  max-width: 200px;
-  padding: 12px 10px; /* פנימי */
-  margin: 0; /* חיצוני נשלט ע״י gap */
+  max-width: clamp(15.5rem, 22vw, 18.75rem);
+  padding: clamp(0.9rem, 1.4vw, 1.125rem) clamp(0.75rem, 1.2vw, 0.9375rem);
+  margin: 0;
   border-radius: 14px;
   text-align: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.35);
   background: rgba(255, 255, 255, 0.08);
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 }
+
 .public-root .times-wrap--grid8 .time-pill:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
 }
 
-/* מובייל: 2 בעמודה (לא נוגע בשאר times-wrap) */
 @media (max-width: 640px) {
   .public-root .times-wrap--grid8 {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.85rem, 2.2vw, 1.3125rem);
+  }
+
+  .public-root .nav-tabs {
+    gap: 0.45rem;
+    margin: 0 0 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .public-root .nav-item + .nav-item::before {
+    display: none;
+  }
+
+  .public-root .nav-item a {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+
+  .public-root .btn {
+    padding: 0.62rem 1.15rem;
+    font-size: 0.95rem;
+    margin: 0.6rem 0;
+  }
+
+  .public-root .btn--accent {
+    font-size: 1.05rem;
+    padding: 0.6rem 1.1rem;
   }
 }
 
-/* ספינר + פייד־אין לקוביות בזמני היום בלבד */
 .public-root .times-wrap--grid8 .spinner {
-  width: 28px;
-  height: 28px;
+  width: clamp(1.5rem, 2.1vw, 1.75rem);
+  height: clamp(1.5rem, 2.1vw, 1.75rem);
   border: 3px solid rgba(255, 255, 255, 0.3);
   border-top-color: #fff;
   border-radius: 50%;
   animation: ni-spin 0.8s linear infinite;
-  margin: 18px auto;
+  margin: clamp(1.125rem, 2.1vw, 1.6875rem) auto;
 }
 
 @keyframes ni-spin {
@@ -332,10 +916,11 @@ ol {
 .public-root .times-wrap--grid8 .time-pill.is-ready {
   animation: ni-fade-in 240ms ease-out;
 }
+
 @keyframes ni-fade-in {
   from {
     opacity: 0;
-    transform: translateY(2px);
+    transform: translateY(0.1875rem);
   }
   to {
     opacity: 1;
@@ -343,15 +928,14 @@ ol {
   }
 }
 
-/* === גלגל טעינה בקוביות === */
 .public-root .spinner {
-  width: 28px;
-  height: 28px;
+  width: clamp(2rem, 2.8vw, 2.625rem);
+  height: clamp(2rem, 2.8vw, 2.625rem);
   border: 3px solid rgba(255, 255, 255, 0.25);
   border-top-color: #ffd700;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
-  margin: 18px auto; /* מרכז בגלוי */
+  margin: clamp(1.125rem, 2.1vw, 1.6875rem) auto;
 }
 
 @keyframes spin {
@@ -360,202 +944,238 @@ ol {
   }
 }
 
-/* “זמני היום” */
 .public-root .times-wrap {
   display: flex;
   justify-content: center;
   align-items: stretch;
-  gap: 18px;
-  margin-top: 8px;
+  gap: clamp(0.75rem, 1.8vw, 1.6875rem);
+  margin-top: clamp(0.5rem, 1vw, 0.75rem);
   flex-wrap: wrap;
 }
+
 .public-root .time-pill {
-  padding: 10px;
-  margin: 10px;
+  padding: clamp(0.75rem, 1.25vw, 0.9375rem);
+  margin: clamp(0.5rem, 1.2vw, 0.9375rem);
   border-radius: 14px;
   text-align: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.35);
 }
+
 .public-root .time-label {
   font-weight: 700;
-  font-size: 20px;
+  font-size: clamp(1.15rem, 1.6vw, 1.875rem);
   opacity: 0.9;
-  margin-bottom: 6px;
+  margin-bottom: clamp(0.3rem, 0.7vw, 0.5625rem);
 }
+
 .public-root .time-value {
   font-weight: 800;
-  font-size: 24px;
+  font-size: clamp(1.45rem, 2.05vw, 2.25rem);
   letter-spacing: 0.5px;
 }
 
 .public-root .time-multi {
   display: inline-flex;
-  gap: 8px;
+  gap: clamp(0.35rem, 0.8vw, 0.5rem);
   flex-wrap: wrap;
   vertical-align: middle;
 }
 
-/* דגשות */
-.public-root #today b,
-.public-root .card b {
-  color: #ffd700;
-}
-
-/* לוח תפילות */
 .public-root .board-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(18.5rem, 46vw, 26.25rem), 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
 }
+
 /* לוח תפילות: טור יחיד גם בדסקטופ */
 #board .board-grid {
   display: grid !important;
   grid-template-columns: 1fr !important;
-  gap: 16px !important;
+  gap: clamp(1rem, 1.6vw, 1.5rem) !important;
 }
 @media (min-width: 980px) {
   #board .board-grid {
     grid-template-columns: 1fr !important;
   }
 }
+
 .public-root .board-card {
   border-radius: 16px;
-  padding: 16px;
+  padding: clamp(1.05rem, 1.8vw, 1.5rem);
   position: relative;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
+
 .public-root .board-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  padding: 1px;
+  padding: 0.09375rem;
   border-radius: inherit;
   background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
+
 .public-root .board-title {
   justify-self: center;
   font-weight: 800;
-  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+  color: #2c4466;
+  -webkit-text-fill-color: #2c4466;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 1px rgba(255, 215, 0, 0.6);
-  font-size: 1.1rem;
-  margin: 0px;
+  font-size: calc(clamp(1rem, 1.15vw, 1.1rem) * 1.5);
+  margin: 0;
 }
+
 .public-root .board-subtitle {
   font-weight: 700;
-  color: #ffd700;
-  text-shadow: 0 0 1px rgba(255, 215, 0, 0.5);
-  margin: 6px 0;
+  color: #2c4466;
+  -webkit-text-fill-color: #2c4466;
+  margin: clamp(0.4rem, 0.9vw, 0.5625rem) 0;
   justify-self: center;
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
 }
+
 .public-root .board-sep {
   border: 0;
-  height: 1px;
+  height: 0.09375rem;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.5));
-  margin: 8px 0;
+  margin: clamp(0.55rem, 1.2vw, 0.75rem) 0;
 }
+
 .public-root .board-list {
   list-style: none;
-  margin: 10px;
-  padding: 10px;
+  margin: clamp(0.65rem, 1.25vw, 0.9375rem);
+  padding: clamp(0.65rem, 1.25vw, 0.9375rem);
   display: grid;
-  gap: 10px;
+  gap: clamp(0.65rem, 1.25vw, 0.9375rem);
 }
+
+/* old */
+/* .public-root .board-row {
+  display: grid;
+  grid-template-columns: 10.3125rem 1fr;
+  align-items: baseline;
+  gap: clamp(0.55rem, 1.1vw, 0.75rem);
+  padding: clamp(0.6rem, 1.15vw, 0.75rem) clamp(0.75rem, 1.4vw, 0.9375rem);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+} */
 
 .public-root .board-row {
   display: grid;
-  grid-template-columns: 110px 1fr; /* נשאר */
-  align-items: baseline; /* ← מיושר לבייסליין */
-  gap: 8px;
-  padding: 8px 10px;
+  grid-template-columns: 10.3125rem 1fr;
+  align-items: baseline;
+  gap: clamp(0.55rem, 1.1vw, 0.75rem);
+  padding: clamp(0.6rem, 1.15vw, 0.75rem) clamp(0.75rem, 1.4vw, 0.9375rem);
   border-radius: 14px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, rgba(186, 196, 220, 0.12), rgba(232, 221, 197, 0.05));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 16px rgba(0, 0, 0, 0.35);
 }
+
 #board .board-row__times {
   min-width: 0;
-} /* לאפשר שבירה/כיווץ */
+}
 
 /* ימי חול: כמו שבת – תווית | נקודות | זמן */
 #board .board-row {
   display: grid !important;
-  grid-template-columns: auto minmax(32px, 1fr) auto;
-  align-items: baseline !important; /* ← היה center */
+  grid-template-columns: auto minmax(clamp(2.4rem, 10vw, 3rem), 1fr) auto;
+  align-items: baseline !important;
   gap: 0 !important;
 }
 
 /* נקודות בין שם התפילה לזמן (ימי חול) */
 .public-root .board-dots {
-  height: 0; /* ← במקום height קבוע */
+  height: 0;
   border-bottom: 1.6px dotted currentColor;
   opacity: 0.6;
-  align-self: baseline; /* ← היה center */
+  align-self: baseline;
   position: relative;
-  top: 0.22em; /* טיפה מתחת לשם */
+  top: 0.22em;
   margin: 0;
   justify-self: stretch;
-  background: none; /* הסרת ה-radial-gradient הישן */
+  background: none;
 }
 
 .public-root .board-row__times .first-time {
   display: inline;
 }
+
 .public-root .board-row__times .more-times {
   display: grid;
-  gap: 4px;
-  margin-top: 4px;
+  gap: clamp(0.2rem, 0.55vw, 4px);
+  margin-top: clamp(0.2rem, 0.55vw, 4px);
 }
 
 .public-root .board-row__label {
   font-weight: 700;
-  padding-inline-end: 12px;
+  padding-inline-end: clamp(0.85rem, 1.6vw, 1.125rem);
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
 }
+
 .public-root .board-row__times {
   display: flex;
   flex-direction: column;
   gap: 0px;
-  padding-inline-start: 10px;
+  padding-inline-start: clamp(0.65rem, 1.25vw, 0.9375rem);
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
 }
+
 .public-root .board-multi {
   display: grid;
-  gap: 4px;
+  gap: clamp(0.25rem, 0.7vw, 0.375rem);
   justify-items: start;
 }
+
 .public-root .slot-pill {
   display: inline-block;
-  padding: 2px 10px;
-  /* border-radius: 999px; */
-  /* background: rgba(255, 255, 255, 0.12); */
-  /* box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); */
+  padding: clamp(0.12rem, 0.4vw, 0.1875rem) clamp(0.65rem, 1.25vw, 0.9375rem);
 }
 
 /* שורות דו־עמודתיות */
 .public-root .row2 {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 6px;
+  grid-template-columns: clamp(8.75rem, 18vw, 11.25rem) 1fr;
+  gap: clamp(0.4rem, 1.1vw, 0.5625rem);
   align-items: center;
 }
+
 .public-root .row2-label {
   justify-self: end;
   font-weight: 800;
   color: #e9e2d0;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
 }
+
 .public-root .row2-body {
   justify-self: start;
 }
+
 .public-root .row2-item {
   display: flex;
-  gap: 8px;
+  gap: clamp(0.55rem, 1.1vw, 0.75rem);
   align-items: baseline;
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
 }
+
 .public-root .row2-item b {
   color: #ffd700;
   font-weight: 800;
@@ -563,38 +1183,112 @@ ol {
 
 .public-root .board-dots,
 .public-root .shab-dots {
-  margin-inline: 2px;
+  margin-inline: clamp(0.12rem, 0.45vw, 0.1875rem);
 }
 
-/* כפתור ה-PDF מתחת לכותרת בכרטיס ימי חול */
 .public-root .print-btn {
-  margin: 0px 0 10px;
+  margin: 0 0 clamp(0.65rem, 1.25vw, 0.9375rem);
   align-self: start;
-  padding: 6px 12px;
-  font-size: 0.75rem;
+  padding: clamp(0.45rem, 0.95vw, 0.5625rem) clamp(0.9rem, 1.8vw, 1.125rem);
+  font-size: calc(clamp(0.72rem, 0.9vw, 0.75rem) * 1.5);
 }
-/* תבנית שבת */
+
+/* שבת */
 .public-root .shab-board {
   display: grid;
-  gap: 10px;
-  margin: 10px;
-  padding: 10px;
+  margin: clamp(0.65rem, 1.25vw, 0.9375rem);
+  padding: clamp(0.65rem, 1.25vw, 0.9375rem);
 }
 
-.public-root .shab-row {
+/* old */
+/* .public-root .shab-row {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: baseline; /* נשאר */
-  gap: 10px;
-  padding: 10px 20px;
+  align-items: baseline;
+  gap: clamp(0.65rem, 1.25vw, 0.9375rem);
+  padding: clamp(0.75rem, 1.3vw, 0.9375rem) clamp(1.1rem, 2.6vw, 1.875rem);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.06);
   box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.25);
+} */
+
+.public-root .shab-row {
+  --shab-scale-size: calc(clamp(1.35rem, 3.2vw, 2.9rem) * 0.6);
+  font-size: var(--shab-scale-size);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: clamp(0.65rem, 1.25vw, 0.9375rem);
+  padding: clamp(0.75rem, 1.3vw, 0.9375rem) clamp(25rem, 2.6vw, 1.875rem);
 }
 
 .public-root .shab-time .first-time {
   display: inline;
 }
+
+.public-root .shab-time .more-times {
+  display: grid;
+  gap: clamp(0.2rem, 0.55vw, 4px);
+  margin-top: clamp(0.2rem, 0.55vw, 4px);
+}
+
+.public-root .shab-label {
+  font-weight: 700;
+  font-size: var(--shab-scale-size);
+}
+
+.public-root .shab-time {
+  font-weight: 800;
+  font-size: var(--shab-scale-size);
+}
+
+.public-root .shab-dots {
+  height: 0;
+  border-bottom: max(0.96px, calc(var(--shab-scale-size) * 0.055)) dotted currentColor;
+  opacity: 0.5;
+  align-self: baseline;
+  position: relative;
+  top: 0.22em;
+  margin: 0;
+  background: none;
+}
+
+.public-root .shab-note {
+  margin: clamp(0.4rem, 0.9vw, 0.5625rem) clamp(0.95rem, 2vw, 1.3125rem) 0;
+  padding: clamp(0.75rem, 1.4vw, 0.9375rem) clamp(0.9rem, 1.8vw, 1.125rem);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  text-align: center;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+}
+
+/* מובייל: הצרה של שורות כדי למנוע שבירה אגרסיבית */
+@media (max-width: 640px) {
+  .public-root .board-list {
+    margin: clamp(0.55rem, 2.2vw, 0.85rem);
+    padding: clamp(0.55rem, 2.2vw, 0.85rem);
+  }
+
+  .public-root .board-row {
+    padding: clamp(0.6rem, 2.2vw, 0.85rem) clamp(0.7rem, 2.6vw, 0.95rem);
+  }
+
+  .public-root .shab-row {
+    padding: clamp(0.7rem, 2.6vw, 0.95rem) clamp(0.9rem, 3.8vw, 1.25rem);
+  }
+}
+
+.public-root .shab-board {
+  display: grid;
+  margin: 0.9375rem;
+  padding: 0.9375rem;
+}
+
+.public-root .shab-time .first-time {
+  display: inline;
+}
+
 .public-root .shab-time .more-times {
   display: grid;
   gap: 4px;
@@ -604,112 +1298,103 @@ ol {
 .public-root .shab-label {
   font-weight: 700;
 }
-.public-root .shab-time {
-  font-weight: 800;
-  font-size: 1.1rem;
-}
+
 .public-root .shab-dots {
-  height: 0; /* ← במקום height קבוע */
+  height: 0;
   border-bottom: 1.6px dotted currentColor;
   opacity: 0.5;
-  align-self: baseline; /* ← היה center */
+  align-self: baseline;
   position: relative;
   top: 0.22em;
   margin: 0;
-  background: none; /* הסרת ה-radial-gradient */
+  background: none;
 }
 
 .public-root .shab-note {
-  margin: 6px 14px 0;
-  padding: 10px 12px;
+  margin: 0.5625rem 1.3125rem 0;
+  padding: 0.9375rem 1.125rem;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   font-weight: 600;
   text-align: center;
 }
 
-/* כניסת מנהל – אינליין (מופיע בציבורי) */
 .public-root .inline-admin {
   display: grid;
-  gap: 8px;
+  gap: 0.75rem;
   justify-items: center;
 }
+
 .public-root .admin-login-bar {
   display: flex;
-  gap: 12px;
+  gap: 2rem;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
 }
+
 .public-root .admin-input--glass {
-  min-width: 230px;
-  padding: 10px 14px;
+  min-width: 21.5625rem;
+  padding: 0.9375rem 1.3125rem;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 0.09375rem solid rgba(255, 255, 255, 0.35);
   color: #2a000b;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.78));
   backdrop-filter: blur(10px) saturate(160%);
   -webkit-backdrop-filter: blur(10px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 16px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 6px 16px rgba(0, 0, 0, 0.28);
 }
+
 .public-root .admin-input--glass:focus {
   outline: none;
   border-color: #d4a017;
-  box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 0 0 2px rgba(212, 160, 23, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
+
 .public-root .admin-error {
   color: red;
-  font-size: 26px;
+  font-size: 2.4375rem;
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
 }
 
 .public-root .qlink:hover {
   filter: brightness(1.08);
-  transform: translateY(-1px);
+  transform: translateY(-0.09375rem);
   transition: all 0.15s ease;
 }
+
 .public-root .qlink:active {
   transform: translateY(0);
 }
 
-/* גריד */
 .public-root .roles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(22.5rem, 1fr));
+  gap: 2.0625rem;
 }
 
-/* כרטיס נקי */
 .public-root .role-card {
   border-radius: 18px;
-  padding: 18px 16px;
-  /* background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); */
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  padding: 1.6875rem 1.5rem;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
   text-align: center;
   position: relative;
 }
-/* .public-root .role-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-} */
 
-/* כותרת/שם */
 .public-root .role-header {
   display: grid;
   justify-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: 0.9375rem;
+  margin-bottom: 0.75rem;
 }
-.public-root .role-title {
+
+/* .public-root .role-title {
   font-weight: 900;
   font-size: 1.1rem;
   background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
@@ -718,28 +1403,29 @@ ol {
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 1px rgba(255, 215, 0, 0.6);
 }
+
 .public-root .role-name {
   font-weight: 800;
   font-size: 1.06rem;
-}
+} */
 
-/* טבעת עגולה בסגנון האתר */
 .public-root .role-avatar-ring {
   --ring: conic-gradient(from 0deg, #ffd700, #fff6c3, #d4a017, #ffd700);
-  padding: 1px;
+  padding: 0.09375rem;
   border-radius: 50%;
   background: var(--ring);
-  width: 144px;
-  height: 144px;
+  width: 13.5rem;
+  height: 13.5rem;
   display: grid;
   place-items: center;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
+
 .public-root .role-avatar-ring::before {
   content: '';
   position: absolute;
-  width: 118px;
-  height: 118px;
+  width: 11.0625rem;
+  height: 11.0625rem;
   border-radius: 50%;
   inset: 0;
   filter: blur(8px);
@@ -747,91 +1433,208 @@ ol {
   background: var(--ring);
   z-index: -1;
 }
-.public-root .role-avatar-img {
-  width: 140px;
-  height: 140px;
 
+.public-root .role-avatar-img {
+  width: 13.125rem;
+  height: 13.125rem;
   border-radius: 50%;
   object-fit: cover;
   background: #222;
 }
-.public-root .role-avatar-fallback {
-  width: 140px;
-  height: 140px;
 
+.public-root .role-avatar-fallback {
+  width: 13.125rem;
+  height: 13.125rem;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.08);
   color: #ffd700;
   font-weight: 900;
-  font-size: 22px;
+  font-size: 2.0625rem;
 }
 
-/* פרטים קטנים ונקיים */
 .public-root .role-fields {
   list-style: none;
-  margin: 10px 0 0;
+  margin: 0.9375rem 0 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: 0.5625rem;
 }
+
 .public-root .role-fields--lite .role-field {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: baseline;
-  gap: 8px;
-  padding: 6px 10px;
+  gap: 0.75rem;
+  padding: 0.5625rem 0.9375rem;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   font-size: 0.62rem;
   opacity: 0.95;
 }
+
 .public-root .role-field__label {
   font-weight: 700;
 }
+
 .public-root .role-field__dots {
-  height: 1px;
+  height: 0.09375rem;
   align-self: center;
   background-image: radial-gradient(currentColor 0.9px, transparent 1px);
-  background-size: 6px 1px;
+  background-size: 0.5625rem 0.09375rem;
   background-repeat: repeat-x;
   opacity: 0.38;
 }
+
 .public-root .role-field__value a {
   color: #ffd700;
 }
 
 @media (max-width: 640px) {
   .public-root .role-avatar-ring {
-    width: 106px;
-    height: 106px;
+    width: 9.9375rem;
+    height: 9.9375rem;
   }
+
   .public-root .role-avatar-img,
   .public-root .role-avatar-fallback {
-    width: 100px;
-    height: 100px;
+    width: 9.375rem;
+    height: 9.375rem;
   }
+
   .public-root .role-fields--lite .role-field {
     font-size: 0.88rem;
   }
 }
 
-/* --- Directory cards --- */
+/* PrayerBoard: messages (error/info) */
+.public-root .pb-msg {
+  width: fit-content;
+  margin: 0rem 0 2rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  text-align: center;
+  justify-self: center;
+  font-weight: 800;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  line-height: 1.25;
+  border: 1px solid rgb(0 5 123 / 18%);
+  background: rgb(8 9 80 / 24%);
+}
+
+/* Error variant */
+
+/* Note block (generic “comment”) */
+.public-root .pb-note {
+  margin-top: 0.75rem;
+  width: 100%;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.public-root .pb-note pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* container */
+.qlinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(0.6rem, 1vw, 0.9rem);
+}
+
+/* link card */
+.qlink--item {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 0.75rem);
+  padding: clamp(0.6rem, 1vw, 0.75rem) clamp(0.75rem, 1.2vw, 0.9rem);
+  border-radius: 12px;
+  text-decoration: none;
+
+  /* background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.08));
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 14px rgba(0, 0, 0, 0.35); */
+
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.qlink--item:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* icon */
+.qlink__icon {
+  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+  line-height: 1;
+}
+
+/* title */
+.qlink__title {
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+}
+
+/* hint */
+.qlink__hint {
+  margin-inline-start: auto;
+  opacity: 0.8;
+  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
+}
+
+@media (min-width: 1024px) {
+  .qlink--item {
+    padding: calc(clamp(0.6rem, 1vw, 0.75rem) * 1.5) calc(clamp(0.75rem, 1.2vw, 0.9rem) * 1.5);
+  }
+
+  .qlink__icon {
+    font-size: calc(clamp(1.05rem, 1.4vw, 1.15rem) * 1.5);
+  }
+
+  .qlink__title {
+    font-size: calc(clamp(0.95rem, 1.15vw, 1.05rem) * 1.5);
+  }
+
+  .qlink__hint {
+    font-size: calc(clamp(0.7rem, 0.9vw, 0.8rem) * 1.5);
+  }
+
+  .qlinks {
+    gap: calc(clamp(0.6rem, 1vw, 0.9rem) * 1.5);
+  }
+}
+/* --- Directory cards (Public) --- */
+
 .dir-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 16px;
+  gap: clamp(1rem, 1.8vw, 1.5rem);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
 @media (max-width: 980px) {
   .dir-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 @media (max-width: 640px) {
   .dir-grid {
     grid-template-columns: 1fr;
@@ -841,61 +1644,69 @@ ol {
 .dir-card {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  padding: 16px;
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  padding: clamp(1rem, 1.8vw, 1.5rem);
   border-radius: 14px;
   background: var(--ni-surface, rgba(255, 255, 255, 0.06));
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  min-height: 200px;
+  box-shadow:
+    0 0.5625rem 18px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  min-height: clamp(14.5rem, 22vw, 18.75rem);
   overflow: hidden;
 }
 
 .dir-avatar {
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
+  flex: 0 0 clamp(4.75rem, 7vw, 6rem);
+  width: clamp(4.75rem, 7vw, 6rem);
+  height: clamp(4.75rem, 7vw, 6rem);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 34px;
+  font-size: clamp(2.4rem, 3.8vw, 3.1875rem);
   line-height: 1;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.15) 40%, transparent 41%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 12px rgba(0, 0, 0, 0.25);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.15) 40%, transparent 41%), linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 12px rgba(0, 0, 0, 0.25);
 }
 
 .dir-main {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: clamp(0.35rem, 0.9vw, 0.5625rem);
   min-width: 0;
 }
+
 .dir-name {
   font-weight: 700;
-  font-size: 18px;
+  font-size: clamp(1.25rem, 2vw, 1.6875rem);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .dir-line {
-  font-size: 14px;
+  font-size: clamp(1rem, 1.6vw, 1.3125rem);
   color: var(--ni-muted, #bbb);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .dir-line a {
   color: inherit;
   text-decoration: none;
 }
+
 .dir-line a:hover {
   text-decoration: underline;
 }
 
 .dir-notes {
-  margin-top: auto; /* דוחף את ההערה לתחתית הכרטיס */
-  font-size: 13px;
+  margin-top: auto;
+  font-size: clamp(0.75rem, 1vw, 0.8125rem);
   color: #b6b6b6;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -904,96 +1715,96 @@ ol {
   overflow: hidden;
 }
 
-/* -------- Admin Directory (modal + actions) -------- */
-
 #directory .dir-grid {
   display: grid;
-  gap: 16px;
+  gap: 1.5rem;
   grid-template-columns: repeat(1, minmax(0, 1fr));
 }
+
 @media (min-width: 640px) {
   #directory .dir-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 @media (min-width: 980px) {
   #directory .dir-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* כרטיס כמו בדף הראשי */
-/* קיים – הוסף את שתי השורות הראשונות */
 #directory .dir-card {
-  position: relative; /* חדש */
-  padding-bottom: 48px; /* חדש: מקום לשורת הכפתורים */
+  position: relative;
+  padding-bottom: 48px;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px;
+  gap: 1.125rem;
+  padding: 1.3125rem;
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* חדש – מיקום הכפתורים שמאל-תחתית + רווח ביניהם */
 #directory .dir-card .dir-actions {
   position: absolute;
-  left: 14px; /* שמאל */
-  bottom: 12px; /* תחתית */
+  left: 1.3125rem;
+  bottom: 1.125rem;
   display: flex;
-  gap: 10px; /* רווח בין הכפתורים */
+  gap: 0.9375rem;
 }
 
-/* האייקון כמו באתר הראשי */
 #directory .dir-ico {
   width: 28px !important;
   height: 28px !important;
   display: block !important;
   flex: 0 0 28px !important;
-  margin-top: 2px;
+  margin-top: 0.1875rem;
   color: #fff;
   background: transparent !important;
   padding: 0 !important;
   border: 0 !important;
 }
 
-/* טקסטים בכרטיס */
 #directory .dir-main {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.5625rem;
   min-width: 0;
 }
+
 #directory .dir-name {
   margin: 0 0 4px;
   font-weight: 800;
   font-size: 20px;
 }
+
 #directory .dir-line {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.75rem;
   color: #ddd;
 }
+
 #directory .dir-notes {
   color: #b6b6b6;
   white-space: pre-wrap;
-  margin-top: 6px;
+  margin-top: 0.5625rem;
 }
 
-/* כרטיס דף הניהול – גובה מינימלי ואזור פעולות קבוע בתחתית-שמאל */
 .dir-card.dir-card--admin {
   position: relative;
-  min-height: 200px; /* מגדיל גובה כדי שתמיד יראו פעולות */
-  padding-bottom: 46px; /* מקום לשורת האייקונים */
+  min-height: 18.75rem;
+  padding-bottom: 46px;
 }
+
 .dir-card.dir-card--admin .dir-actions {
   position: absolute;
-  left: 12px; /* שמאל */
-  bottom: 10px;
+  left: 1.125rem;
+  bottom: 0.9375rem;
   display: flex;
-  gap: 10px;
+  gap: 0.9375rem;
 }
 
 .admin-modal.admin-modal--open {
@@ -1002,10 +1813,11 @@ ol {
 
 .admin-modal__grid {
   display: grid;
-  grid-template-columns: 180px 1fr; /* שתי עמודות שוות */
-  gap: 10px 12px;
+  grid-template-columns: 180px 1fr;
+  gap: 0.9375rem 1.125rem;
   align-items: center;
 }
+
 .admin-modal__grid input,
 .admin-modal__grid select,
 .admin-modal__grid textarea {
@@ -1014,35 +1826,31 @@ ol {
   text-align: right;
   direction: rtl;
 }
+
 @media (max-width: 640px) {
   .admin-modal__grid {
     grid-template-columns: 1fr;
   }
 }
 
-/* =========================================
-   עיצוב דף מנהל — .admin-skin
-   ========================================= */
-/* ===== Admin skin scope ===== */
 .admin-skin,
 .admin-skin * {
   box-sizing: border-box;
 }
+
 .admin-skin {
   direction: rtl;
-}
-
-/* גוף הדף (Admin only) */
-.admin-skin {
   margin: 0;
   font-family: 'Heebo', sans-serif;
   color: #e9e2d0;
-  background: radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.25), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.25), transparent 80%),
+  background:
+    radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.25), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.25), transparent 80%),
     linear-gradient(135deg, #20000e, #2b0016, #4a0f2f, #20000e);
   background-size: cover;
   background-attachment: fixed;
   position: relative;
 }
+
 .admin-skin::before {
   content: '';
   position: fixed;
@@ -1050,29 +1858,31 @@ ol {
   pointer-events: none;
   opacity: 0.028;
   mix-blend-mode: soft-light;
-  background-size: 180px 180px;
+  background-size: 16.875rem 16.875rem;
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23f)" fill="none"/></svg>');
   z-index: 0;
 }
+
 .admin-skin::after {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   opacity: 0.015;
-  background: radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.12), transparent 60%), radial-gradient(2px 2px at 70% 60%, rgba(0, 0, 0, 0.15), transparent 60%),
+  background:
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.12), transparent 60%), radial-gradient(2px 2px at 70% 60%, rgba(0, 0, 0, 0.15), transparent 60%),
     radial-gradient(2px 2px at 40% 80%, rgba(255, 255, 255, 0.1), transparent 60%);
   z-index: 0;
 }
+
 .admin-skin .admin-main {
-  max-width: 1280px;
+  max-width: 75%;
   margin: 0 auto;
-  padding: 16px;
+  padding: 1.5rem;
   position: relative;
   z-index: 1;
 }
 
-/* כותרות — זהב נוצץ */
 .admin-skin .h1,
 .admin-skin h1,
 .admin-skin .h2,
@@ -1088,30 +1898,31 @@ ol {
   justify-self: center;
 }
 
-/* קישורים */
 .admin-skin a {
   color: inherit;
   text-decoration: none;
 }
+
 .admin-skin a:hover,
 .admin-skin a:focus {
   text-decoration: underline;
   outline: none;
 }
 
-/* כרטיסים */
 .admin-skin .card {
   position: relative;
   overflow: hidden;
-  margin: 16px 0;
+  margin: 1.5rem 0;
   padding: 20px;
   border-radius: 18px;
   border: none;
-  /* background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.08)); */
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
+
 .admin-skin .card::before {
   content: '';
   position: absolute;
@@ -1119,101 +1930,113 @@ ol {
   height: 52%;
   pointer-events: none;
 }
+
 .admin-skin .card::after {
   content: '';
   position: absolute;
   inset: 0;
-  padding: 1px;
+  padding: 0.09375rem;
   border-radius: inherit;
   pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
 
-/* כפתורים */
 .admin-skin .btn {
   display: inline-block;
-  padding: 10px 16px;
+  padding: 0.9375rem 1.5rem;
   border-radius: 10px;
   background: linear-gradient(180deg, #6e0d20, #4a0014);
   color: #ffd700;
-  border: 1px solid #d4a017;
+  border: 0.09375rem solid #d4a017;
   font-weight: 600;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   transition: all 0.2s ease-in-out;
 }
+
 .admin-skin .btn:hover {
   filter: brightness(1.2);
-  transform: translateY(-1px);
+  transform: translateY(-0.09375rem);
 }
+
 .admin-skin .btn:active {
-  transform: translateY(1px);
+  transform: translateY(0.09375rem);
 }
+
 .admin-skin .btn--secondary {
   background: #555;
   color: #fff;
   border-color: transparent;
 }
+
 .admin-skin .btn--danger {
   background: #a00;
   color: #fff;
   border-color: transparent;
 }
+
 .admin-skin .btn--accent {
   background: linear-gradient(90deg, #ffd700, #d4a017);
   color: #2a000b;
+  font-size: 1.1rem;
 }
 
-/* שדות טופס */
 .admin-skin input,
 .admin-skin textarea,
 .admin-skin select {
-  padding: 10px;
+  padding: 0.9375rem;
   border-radius: 10px;
-  border: 1px solid #ddd;
+  border: 0.09375rem solid #ddd;
   font: inherit;
   color: #2a000b;
   background: #fff;
 }
+
 .admin-skin input:focus,
 .admin-skin textarea:focus,
 .admin-skin select:focus {
-  outline: 2px solid #ffd700;
+  outline: 0.1875rem solid #ffd700;
   border-color: #d4a017;
 }
 
-/* רשימות כלליות */
 .admin-skin ul {
   list-style: disc;
 }
+
 .admin-skin ul,
 .admin-skin ol {
-  padding-inline-start: 18px;
+  padding-inline-start: 1.6875rem;
   margin: 0;
 }
 
-/* טאבים */
 .admin-skin .nav-tabs {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 20px;
-  margin: 0 0 16px;
+  margin: 0 0 1.5rem;
 }
+
 .admin-skin .nav-item {
   display: flex;
   align-items: center;
 }
+
 .admin-skin .nav-item + .nav-item::before {
   content: '|';
   color: rgba(255, 255, 255, 0.5);
-  margin: 0 10px;
+  margin: 0 0.9375rem;
 }
+
 .admin-skin .nav-item a {
   display: inline-block;
-  padding: 8px 14px;
+  padding: 0.75rem 1.3125rem;
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
   backdrop-filter: blur(10px) saturate(160%);
@@ -1221,46 +2044,52 @@ ol {
   color: #e9e2d0;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.08s ease, filter 0.15s ease;
+  transition:
+    transform 0.08s ease,
+    filter 0.15s ease;
 }
+
 .admin-skin .nav-item a:hover {
   filter: brightness(1.2);
 }
+
 .admin-skin .nav-item a:active {
-  transform: translateY(1px);
+  transform: translateY(0.09375rem);
 }
 
-/* בלוקים ייעודיים שהיו במקור */
-.admin-skin #today b,
-.admin-skin .card b {
-  color: #ffd700;
-}
-
-/* לוח/שורות */
 .admin-skin .board-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  gap: 1.5rem;
 }
+
 .admin-skin .board-card {
   border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  padding: 1.5rem;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   position: relative;
 }
+
 .admin-skin .board-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  padding: 1px;
+  padding: 0.09375rem;
   border-radius: inherit;
   background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
+
 .admin-skin .board-title {
   justify-self: center;
   font-weight: 800;
@@ -1272,32 +2101,36 @@ ol {
   font-size: 1.1rem;
   margin: 0 0 20px;
 }
+
 .admin-skin .board-subtitle {
   font-weight: 700;
   color: #ffd700;
   text-shadow: 0 0 1px rgba(255, 215, 0, 0.5);
-  margin: 6px 0;
+  margin: 0.5625rem 0;
   justify-self: center;
 }
+
 .admin-skin .board-sep {
   border: 0;
-  height: 1px;
+  height: 0.09375rem;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.5));
-  margin: 8px 0;
+  margin: 0.75rem 0;
 }
+
 .admin-skin .board-list {
   list-style: none;
-  margin-top: 10px;
+  margin-top: 0.9375rem;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 0.9375rem;
 }
+
 .admin-skin .board-row {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: baseline; /* ← היה center */
-  gap: 8px;
-  padding: 10px 14px;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.9375rem 1.3125rem;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -1312,9 +2145,11 @@ ol {
   flex-direction: column;
   gap: 4px;
 }
+
 .admin-skin .board-row__times .first-time {
   display: inline;
 }
+
 .admin-skin .board-row__times .more-times {
   display: grid;
   gap: 4px;
@@ -1337,72 +2172,79 @@ ol {
   gap: 4px;
   justify-items: start;
 }
+
 .admin-skin .slot-pill {
   font-weight: 800;
   font-size: 1.1rem;
 }
 
-/* שורה דו-עמודתית */
 .admin-skin .row2 {
   display: grid;
   grid-template-columns: 120px 1fr;
-  gap: 6px;
+  gap: 0.5625rem;
   align-items: center;
 }
+
 .admin-skin .row2-label {
   justify-self: end;
   font-weight: 800;
   color: #e9e2d0;
 }
+
 .admin-skin .row2-body {
   justify-self: start;
 }
+
 .admin-skin .row2-item {
   display: flex;
-  gap: 8px;
+  gap: 0.75rem;
   align-items: baseline;
   font-size: 1.15rem;
 }
+
 .admin-skin .row2-item b {
   color: #ffd700;
   font-weight: 800;
 }
 
-/* שבת */
 .admin-skin .shab-board {
   display: grid;
-  gap: 10px;
+  gap: 0.9375rem;
 }
+
 .admin-skin .shab-row {
+  font-size: clamp(0.81rem, 1.92vw, 1.74rem);
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: baseline;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) inset;
+  gap: 0.75rem;
+  padding: clamp(0.75rem, 1.3vw, 0.9375rem) clamp(25rem, 2.6vw, 1.875rem);
 }
+
 .admin-skin .shab-label {
   font-weight: 700;
 }
+
 .admin-skin .shab-time {
   font-weight: 800;
   font-size: 1.1rem;
 }
+
 .admin-skin .shab-dots {
   height: 0;
   border-bottom: 1.6px dotted currentColor;
   opacity: 0.5;
-  align-self: baseline; /* ← היה center */
+  align-self: baseline;
   position: relative;
   top: 0.22em;
   margin: 0;
   background: none;
 }
+
 .admin-skin .shab-time .first-time {
   display: inline;
 }
+
 .admin-skin .shab-time .more-times {
   display: grid;
   gap: 4px;
@@ -1410,108 +2252,113 @@ ol {
 }
 
 .admin-skin .shab-note {
-  margin: 6px 14px 0;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  margin: 0.5rem 1rem 0;
+  padding: 1rem 1.125rem;
+  /* border-radius: 10px; */
+  /* background: rgba(255, 255, 255, 0.05); */
   font-weight: 600;
   text-align: center;
 }
 
-/* אזור כניסת מנהל */
 .admin-skin .inline-admin {
   display: grid;
-  gap: 8px;
+  gap: 0.75rem;
   justify-items: center;
 }
+
 .admin-skin .admin-login-bar {
   display: flex;
-  gap: 12px;
+  gap: 1.125rem;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
 }
+
 .admin-skin .admin-input--glass {
   min-width: 230px;
-  padding: 10px 14px;
+  padding: 0.9375rem 1.3125rem;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 0.09375rem solid rgba(255, 255, 255, 0.35);
   color: #2a000b;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.78));
   backdrop-filter: blur(10px) saturate(160%);
   -webkit-backdrop-filter: blur(10px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 16px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 6px 16px rgba(0, 0, 0, 0.28);
 }
+
 .admin-skin .admin-input--glass:focus {
   outline: none;
   border-color: #d4a017;
-  box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 0 0 2px rgba(212, 160, 23, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
+
 .admin-skin .admin-error {
   color: #ffb7b7;
   font-size: 13px;
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
 }
 
-/* קישורים חשובים (Hover) */
 .admin-skin .qlink:hover {
   filter: brightness(1.08);
-  transform: translateY(-1px);
+  transform: translateY(-0.09375rem);
   transition: all 0.15s ease;
 }
+
 .admin-skin .qlink:active {
   transform: translateY(0);
 }
 
-/* רספונסיביות */
 @media (max-width: 640px) {
   .admin-skin .admin-main {
-    padding: 12px;
+    padding: 1.125rem;
   }
+
   .admin-skin .h1,
   .admin-skin h1 {
     font-size: 26px;
   }
+
   .admin-skin .h2,
   .admin-skin h2 {
     font-size: 20px;
   }
 }
 
-/* בסיס – עיצוב עגול ללוגואים */
 .corner-logo {
-  background: radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.25), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.25), transparent 80%),
+  background:
+    radial-gradient(circle at 25% 20%, rgba(120, 20, 50, 0.25), transparent 70%), radial-gradient(circle at 70% 80%, rgba(90, 0, 40, 0.25), transparent 80%),
     linear-gradient(135deg, #20000e, #2b0016, #4a0f2f, #20000e);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  padding: 28px; /* ברירת מחדל למסכים גדולים */
-  aspect-ratio: 1 / 1; /* תמיד עיגול */
+  padding: 28px;
+  aspect-ratio: 1 / 1;
   min-width: 160px;
   min-height: 160px;
   max-width: 260px;
   max-height: 260px;
-
   box-shadow: 0 0 14px rgba(0, 0, 0, 0.25);
   overflow: hidden;
 }
 
-/* מיקום ברירת מחדל – שני הצדדים */
 .corner-left {
   left: min(4vw, 80px);
   right: auto;
 }
+
 .corner-right {
   right: min(4vw, 80px);
   left: auto;
 }
 
-/* התאמות למסכים צרים יותר מ־2000px */
 @media (max-width: 2000px) {
   .corner-logo {
-    padding: 14px; /* פחות ריווח פנימי */
+    padding: 1.3125rem;
     min-width: 120px;
     min-height: 120px;
     max-width: 180px;
@@ -1524,33 +2371,33 @@ ol {
   }
 }
 
-/* מסכים רחבים מאוד – יותר מרווח מלמעלה */
 @media (min-width: 1600px) {
   .corner-left,
   .corner-right {
-    top: 10vh; /* יותר למעלה */
+    top: 10vh;
   }
 }
 
-/* מסכים אולטרא-רחבים – עוד יותר ריווח */
 @media (min-width: 2000px) {
   .corner-left,
   .corner-right {
-    top: 12vh; /* מוסיף אוויר */
+    top: 12vh;
   }
+
   .corner-logo {
-    padding: 32px; /* ריווח פנימי גדול יותר */
+    padding: 32px;
     max-width: 240px;
     max-height: 240px;
   }
 }
 
-/* ברירת מחדל למסכים רגילים */
 .hero-banner {
-  width: 100%;
-  height: auto;
+  display: block;
+  /* width: 800; */
+  /* height: 600; */
+  /* width: 100%; */
+  margin: 50px auto 0 auto;
   border-radius: 12px;
-  margin-top: 50px;
 }
 
 @media (max-width: 1400px) {
@@ -1558,201 +2405,206 @@ ol {
     margin-top: 60px;
   }
 }
+
 @media (max-width: 1100px) {
   .hero-banner {
     margin-top: 80px;
   }
 }
+
 @media (max-width: 900px) {
   .hero-banner {
     margin-top: 100px;
   }
 }
+
 @media (max-width: 700px) {
   .hero-banner {
     margin-top: 100px;
   }
 }
+
 @media (max-width: 500px) {
   .hero-banner {
     margin-top: 130px;
   }
 }
 
-/* מבטל החלקה זמנית בעת שחזור המיקום */
 .no-smooth {
   scroll-behavior: auto !important;
 }
 
-/* ===== עיצוב ייעודי למודאל ===== */
-
-/* כפתורים */
 .admin-modal .btn {
   display: inline-block;
-  padding: 10px 16px;
+  padding: 0.9375rem 1.5rem;
   border-radius: 10px;
-  border: 1px solid #d4a017;
+  border: 0.09375rem solid #d4a017;
   font-weight: 600;
   background: linear-gradient(180deg, #6e0d20, #4a0014);
   color: #ffd700;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   transition: all 0.2s ease-in-out;
 }
+
 .admin-modal .btn:hover {
   filter: brightness(1.2);
-  transform: translateY(-1px);
+  transform: translateY(-0.09375rem);
 }
+
 .admin-modal .btn:active {
-  transform: translateY(1px);
+  transform: translateY(0.09375rem);
 }
+
 .admin-modal .btn--secondary {
   background: #555;
   color: #fff;
   border-color: transparent;
 }
+
 .admin-modal .btn--accent {
   background: linear-gradient(90deg, #ffd700, #d4a017);
   color: #2a000b;
 }
 
-/* שדות טופס */
 .admin-modal__grid label {
   font-weight: 700;
   color: #e9e2d0;
   margin-top: 4px;
 }
+
 .admin-modal__grid input,
 .admin-modal__grid select,
 .admin-modal__grid textarea {
-  padding: 10px;
+  padding: 0.9375rem;
   border-radius: 10px;
-  border: 1px solid #ddd;
+  border: 0.09375rem solid #ddd;
   font: inherit;
   color: #2a000b;
   background: #fff;
 }
+
 .admin-modal__grid input:focus,
 .admin-modal__grid select:focus,
 .admin-modal__grid textarea:focus {
-  outline: 2px solid #ffd700;
+  outline: 0.1875rem solid #ffd700;
   border-color: #d4a017;
 }
 
-/* כותרת */
 .admin-modal .h2 {
-  margin: 0 0 12px;
+  margin: 0 0 1.125rem;
   text-align: center;
 }
 
-/* ===== Prayers admin cards variants ===== */
 .admin-skin #prayers .card--weekday {
-  /* בורדו בהיר יותר + פס צד זהב דק */
   background: linear-gradient(135deg, #3b0019, #5a1232);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
   position: relative;
 }
+
 .admin-skin #prayers .card--weekday::after {
   content: '';
   position: absolute;
   inset: 0 0 0 auto;
-  width: 6px;
+  width: 0.5625rem;
   border-radius: 0 18px 18px 0;
   background: linear-gradient(180deg, #ffd700, #d4a017);
   opacity: 0.85;
   pointer-events: none;
 }
 
-/* שבת/חג – כהה עמוק + הילה זהב עדינה סביב הכותרת */
 .admin-skin #prayers .card--shabbat {
   background: linear-gradient(135deg, #2a0012, #4a0f2f 45%, #2a0012);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-.admin-skin #prayers .card--shabbat .h2 {
-  text-shadow: 0 0 6px rgba(212, 160, 23, 0.45);
-  border-bottom: 1px solid rgba(255, 215, 0, 0.35);
-  padding-bottom: 6px;
-  margin-bottom: 14px;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-/* שדות בתוך WEEKDAY – רצועות זברה עדינות לשבירת אחידות */
+.admin-skin #prayers .card--shabbat .h2 {
+  text-shadow: 0 0 6px rgba(212, 160, 23, 0.45);
+  border-bottom: 0.09375rem solid rgba(255, 215, 0, 0.35);
+  padding-bottom: 0.5625rem;
+  margin-bottom: 1.3125rem;
+}
+
 .admin-skin #prayers .card--weekday label:nth-of-type(odd),
 .admin-skin #prayers .card--weekday textarea {
   background: rgba(255, 255, 255, 0.04);
   border-radius: 8px;
-  padding-inline: 6px;
+  padding-inline: 0.5625rem;
 }
 
-/* רשימת בלוקים שבת – ללא card פנימי, רק מסגרת נקייה */
 .admin-skin #prayers .card--shabbat ol > li {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 215, 0, 0.22);
+  border: 0.09375rem solid rgba(255, 215, 0, 0.22);
   border-radius: 12px;
-  padding: 12px;
+  padding: 1.125rem;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-/* כותרת אזור שבת – שבב זהב קטן */
 .admin-skin #prayers .card--shabbat input[placeholder='שבת / חג'] {
   border-color: #d4a017;
   box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.25);
 }
 
-/* פס עליון דקורטיבי אחיד לכל הכרטיסים בדף זה בלבד */
 .admin-skin #prayers .card::before {
   content: '';
   position: absolute;
-  left: 18px;
-  right: 18px;
-  top: 14px;
-  height: 1px;
+  left: 1.6875rem;
+  right: 1.6875rem;
+  top: 1.3125rem;
+  height: 0.09375rem;
   pointer-events: none;
 }
 
-/* קופסת קובץ בעברית */
 .filebox {
   display: flex;
   align-items: center;
-  justify-content: space-between; /* כפתור בצד שמאל */
-  gap: 10px;
-  margin: 8px 0;
+  justify-content: space-between;
+  gap: 0.9375rem;
+  margin: 0.75rem 0;
 }
 
 .filebox label {
-  margin-inline-end: 8px;
+  margin-inline-end: 0.75rem;
 }
+
 .filebox__name {
   margin-inline-start: 25px;
-} /* דוחף את הכפתור שמאלה */
+}
+
 .filebox button {
-  margin-inline-start: 12px;
+  margin-inline-start: 1.125rem;
 }
 
 .filebox input[type='file'] {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.09375rem;
+  height: 0.09375rem;
   padding: 0;
-  margin: -1px;
+  margin: -0.09375rem;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
 }
+
 .filebox .btn {
   cursor: pointer;
-  font-size: 18px;
+  font-size: 1.6875rem;
 }
+
 .filebox__name {
   color: #e9e2d0;
   background: rgba(255, 255, 255, 0.08);
-  padding: 8px 12px;
+  padding: 0.75rem 1.125rem;
   border-radius: 10px;
   min-width: 350px;
   font-size: 20px;
   text-align: center;
 }
 
-/* כפתור עריכה צף זהה ל"אנשי קשר" */
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -1764,37 +2616,42 @@ ol {
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
+
 .icon-btn--edit {
   background: #005bbb;
   color: #fff;
 }
+
 .icon-btn--edit:hover {
   background: #0077ff;
 }
+
 .icon-btn--delete {
   background: #a00;
   color: #fff;
 }
+
 .icon-btn--delete:hover {
   background: #c33;
 }
+
 .icon-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 1.6875rem;
+  height: 1.6875rem;
   color: #fff;
 }
 
-/* מיקום הכפתור בכרטיס (ללא CSS מקומי) */
 .edit-fab {
   position: sticky;
   inset-inline-start: 0;
-  bottom: -8px;
-  margin-inline-start: -8px;
-  transform: translateY(-12px);
+  bottom: -0.75rem;
+  margin-inline-start: -0.75rem;
+  transform: translateY(-1.125rem);
   z-index: 5;
 }
 
-/* רקע המודאל + נעילת גלילה – כבר היו */
+/* --- Admin Modal (Responsive + Full Styles) --- */
+
 .admin-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1802,12 +2659,11 @@ ol {
   backdrop-filter: blur(4px);
   z-index: 1000;
 }
+
 body.admin-modal-open {
   overflow: hidden;
 }
 
-/* מודאל רחב יותר + לוק זכוכית תואם "אנשי קשר" */
-/* המודאל – סופי (רחב + Flex) */
 .admin-modal {
   position: fixed;
   top: 50%;
@@ -1815,65 +2671,161 @@ body.admin-modal-open {
   transform: translate(-50%, -50%);
   z-index: 1100;
 
-  min-width: 1000px;
-  max-width: 780px;
-  width: calc(100vw - 64px);
-  max-height: 90vh;
+  width: min(96vw, 58.75rem);
+  max-height: min(92vh, 60rem);
+  padding: clamp(0.9rem, 1.6vw, 1.25rem);
 
-  padding: 20px;
   border-radius: 12px;
   background: linear-gradient(135deg, rgba(70, 0, 30, 0.65), rgba(40, 0, 20, 0.55));
   backdrop-filter: blur(40px) saturate(180%);
   -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border: 2px solid #d4a017;
+  border: 0.1875rem solid #d4a017;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
   color: #fff;
 
-  display: flex; /* חשוב */
-  flex-direction: column; /* חשוב */
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+  -webkit-overflow-scrolling: touch;
 }
+
 @media (max-width: 640px) {
   .admin-modal {
-    min-width: auto;
     width: 96vw;
-    padding: 12px;
+    max-height: 92vh;
+    padding: clamp(0.85rem, 3.2vw, 1.1rem);
   }
 }
 
-/* חשוב: שהסטייל של .admin-skin יחול גם בתוך מודאל שמחוץ לעץ  */
-.admin-modal .board-grid,
-.admin-modal .board-card,
-.admin-modal .board-title,
-.admin-modal .board-subtitle,
-.admin-modal .board-list,
-.admin-modal .board-row,
-.admin-modal .board-row__label,
-.admin-modal .board-row__times,
-.admin-modal .board-multi,
-.admin-modal .slot-pill,
-.admin-modal .row2,
-.admin-modal .row2-label,
-.admin-modal .row2-item,
-.admin-modal .shab-board,
-.admin-modal .shab-row,
-.admin-modal .shab-label,
-.admin-modal .shab-time,
-.admin-modal .shab-dots,
-.admin-modal .shab-note {
-  all: revert;
+.admin-modal__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin-top: clamp(0.55rem, 1.1vw, 0.75rem);
+  padding-inline: clamp(0.1rem, 0.4vw, 0.25rem);
 }
+
+.admin-modal__actions {
+  position: sticky;
+  bottom: 0;
+  padding-top: clamp(0.55rem, 1.1vw, 0.75rem);
+  margin-top: clamp(0.75rem, 1.5vw, 1.125rem);
+  border-top: 0.09375rem solid rgba(212, 160, 23, 0.35);
+  align-self: center;
+
+  display: flex;
+  gap: clamp(0.65rem, 1.4vw, 0.9375rem);
+  justify-content: center;
+
+  background: linear-gradient(180deg, rgba(20, 0, 10, 0), rgba(20, 0, 10, 0.35));
+  width: 100%;
+  padding-bottom: clamp(0.35rem, 0.9vw, 0.65rem);
+}
+
+.admin-modal__grid {
+  display: grid;
+  grid-template-columns: clamp(9rem, 18vw, 11.25rem) 1fr;
+  gap: clamp(0.65rem, 1.25vw, 0.9375rem) clamp(0.8rem, 1.6vw, 1.125rem);
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .admin-modal__grid {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}
+
+.admin-modal__grid label {
+  font-weight: 700;
+  color: #e9e2d0;
+  margin-top: 4px;
+}
+
+.admin-modal input,
+.admin-modal textarea,
+.admin-modal select {
+  width: 100%;
+  max-width: 100%;
+  text-align: right;
+  direction: rtl;
+  padding: clamp(0.75rem, 1.2vw, 0.9375rem);
+  border-radius: 10px;
+  border: 0.09375rem solid #ddd;
+  font: inherit;
+  color: #2a000b;
+  background: #fff;
+}
+
+.admin-modal input:focus,
+.admin-modal textarea:focus,
+.admin-modal select:focus {
+  outline: 0.1875rem solid #ffd700;
+  border-color: #d4a017;
+}
+
+.admin-modal .h2 {
+  margin: 0 0 clamp(0.75rem, 1.6vw, 1.125rem);
+  text-align: center;
+}
+
+.admin-modal .btn {
+  display: inline-block;
+  padding: clamp(0.75rem, 1.2vw, 0.9375rem) clamp(1.05rem, 1.9vw, 1.5rem);
+  border-radius: 10px;
+  border: 0.09375rem solid #d4a017;
+  font-weight: 600;
+  background: linear-gradient(180deg, #6e0d20, #4a0014);
+  color: #ffd700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease-in-out;
+  font-size: clamp(0.92rem, 1.2vw, 1rem);
+}
+
+.admin-modal .btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-0.09375rem);
+}
+
+.admin-modal .btn:active {
+  transform: translateY(0.09375rem);
+}
+
+.admin-modal .btn--secondary {
+  background: #555;
+  color: #fff;
+  border-color: transparent;
+}
+
+.admin-modal .btn--accent {
+  background: linear-gradient(90deg, #ffd700, #d4a017);
+  color: #2a000b;
+  border-color: transparent;
+}
+
+.admin-modal .btn--danger {
+  background: #a00;
+  color: #fff;
+  border-color: transparent;
+}
+
+/* --- Board styles inside modal (kept) --- */
+
 .admin-modal .board-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  gap: 1.5rem;
 }
+
 .admin-modal .board-card {
   border-radius: 16px;
-  padding: 16px;
+  padding: 1.5rem;
   position: relative;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
+
 .admin-modal .board-title {
   justify-self: center;
   font-weight: 800;
@@ -1885,39 +2837,45 @@ body.admin-modal-open {
   font-size: 1.1rem;
   margin: 0 0 20px;
 }
+
 .admin-modal .board-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 0.75rem;
 }
+
 .admin-modal .board-row {
   display: grid;
   grid-template-columns: 110px 1fr;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9375rem;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
+
 .admin-modal .board-row__label {
   font-weight: 700;
 }
+
 .admin-modal .board-row__times {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
+
 .admin-modal .board-multi {
   display: grid;
   gap: 4px;
   justify-items: start;
 }
+
 .admin-modal .slot-pill {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 0.1875rem 0.9375rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
@@ -1925,108 +2883,62 @@ body.admin-modal-open {
 
 .admin-modal .shab-board {
   display: grid;
-  gap: 10px;
+  gap: 0.9375rem;
 }
+
 .admin-modal .shab-row {
+  font-size: clamp(0.81rem, 1.92vw, 1.74rem);
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: baseline;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) inset;
+  gap: 0.75rem;
+  padding: clamp(0.75rem, 1.3vw, 0.9375rem) clamp(25rem, 2.6vw, 1.875rem);
 }
+
 .admin-modal .shab-label {
   font-weight: 700;
 }
+
 .admin-modal .shab-time {
   font-weight: 800;
   font-size: 1.1rem;
 }
+
 .admin-modal .shab-dots {
-  height: 1px;
+  height: 0.09375rem;
   align-self: center;
   background-image: radial-gradient(currentColor 0.9px, transparent 1px);
-  background-size: 6px 1px;
+  background-size: 0.5625rem 0.09375rem;
   background-repeat: repeat-x;
   opacity: 0.5;
 }
+
 .admin-modal .shab-note {
-  margin: 6px 14px 0;
-  padding: 10px 12px;
+  margin: 0.5625rem 1.3125rem 0;
+  padding: 0.9375rem 1.125rem;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   font-weight: 600;
   text-align: center;
 }
 
-/* אזור תוכן גולל בתוך המודאל */
-/* אזור תוכן גולל בתוך המודאל – סופי */
-.admin-modal__scroll {
-  flex: 1; /* ממלא את הגובה הפנוי */
-  min-height: 0; /* חובה כדי שגלילה תעבוד בתוך Flex */
-  overflow: auto;
-  margin-top: 8px;
-}
+/* --- Card styles inside modal (kept) --- */
 
-/* אפשר גלילה בתוך המודאל */
-.admin-modal {
-  max-height: 95vh; /* מוגבל לגובה חלון */
-  overflow: auto; /* גלילה פנימית */
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 12px; /* מקום לכפתורים */
-}
-
-/* כפתורי שמירה/ביטול תמיד נראים */
-.admin-modal__actions {
-  position: sticky;
-  bottom: 0;
-  /* background: linear-gradient(180deg, rgba(32, 0, 14, 0), rgba(32, 0, 14, 0.35)), transparent; */
-  padding-top: 8px;
-  margin-top: 12px;
-  /* backdrop-filter: blur(4px); */
-  /* קו עליון עדין */
-  border-top: 1px solid rgba(212, 160, 23, 0.35);
-  align-self: center;
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-/* ===== מודאל – קבל את כל ה־skin של admin ===== */
-
-/* טפסים בתוך המודאל */
-.admin-modal input,
-.admin-modal textarea,
-.admin-modal select {
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-  font: inherit;
-  color: #2a000b;
-  background: #fff;
-}
-.admin-modal input:focus,
-.admin-modal textarea:focus,
-.admin-modal select:focus {
-  outline: 2px solid #ffd700;
-  border-color: #d4a017;
-}
-
-/* כרטיסים בתוך המודאל – כמו ב־admin-skin */
 .admin-modal .card {
   position: relative;
   overflow: hidden;
-  margin: 16px 0;
+  margin: 1.5rem 0;
   padding: 20px;
   border-radius: 18px;
   border: none;
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
   color: #fff;
 }
+
 .admin-modal .card::before {
   content: '';
   position: absolute;
@@ -2034,59 +2946,71 @@ body.admin-modal-open {
   height: 52%;
   pointer-events: none;
 }
+
 .admin-modal .card::after {
   content: '';
   position: absolute;
   inset: 0;
-  padding: 1px;
+  padding: 0.09375rem;
   border-radius: inherit;
   pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
 
-/* וריאנטים של הכרטיסים כמו ב"אנשי קשר" */
+/* --- Prayers cards inside modal (kept) --- */
+
 .admin-modal #prayers .card--weekday {
   background: linear-gradient(135deg, #3b0019, #5a1232);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
+
 .admin-modal #prayers .card--weekday::after {
   background: linear-gradient(180deg, #ffd700, #d4a017);
-  width: 6px;
+  width: 0.5625rem;
   inset: 0 0 0 auto;
   border-radius: 0 18px 18px 0;
 }
+
 .admin-modal #prayers .card--shabbat {
   background: linear-gradient(135deg, #2a0012, #4a0f2f 45%, #2a0012);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
+
 .admin-modal #prayers .card--shabbat .h2 {
   text-shadow: 0 0 6px rgba(212, 160, 23, 0.45);
-  border-bottom: 1px solid rgba(255, 215, 0, 0.35);
-  padding-bottom: 6px;
-  margin-bottom: 14px;
+  border-bottom: 0.09375rem solid rgba(255, 215, 0, 0.35);
+  padding-bottom: 0.5625rem;
+  margin-bottom: 1.3125rem;
 }
 
-/* רשימות/שורות שבת/לוח – אותו סטייל כמו קודם (אם טרם הוספת – השאר כפי שהוספנו כבר) */
-
-/* —— תיקון יישור סטייל הודעת ימי חול ב-admin —— */
 .admin-skin .time-pill {
   min-width: 160px;
   width: 100%;
-  padding: 14px 18px;
+  padding: 1.3125rem 1.6875rem;
   border-radius: 14px;
   text-align: center;
   background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .admin-skin .time-label {
   font-weight: 700;
   font-size: 20px;
   opacity: 0.9;
-  margin-bottom: 6px;
+  margin-bottom: 0.5625rem;
 }
 
 .admin-skin .time-value {
@@ -2095,113 +3019,122 @@ body.admin-modal-open {
   letter-spacing: 0.5px;
 }
 
-/* יישור הצללה לכל רכיבי "ימי חול" בדף הניהול */
 .admin-skin #board-admin .board-row,
 .admin-skin #board-admin .time-pill {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
-/* רצוי גם רקע ועיגול לפילז הקטנים */
-/* .admin-skin #board-admin .slot-pill {
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-} */
-
-/* ===== Public: Community ===== */
 .public-root #community .filters {
   display: flex;
-  gap: 10px;
+  gap: 0.9375rem;
   flex-wrap: wrap;
-  margin: 8px 0;
+  margin: 0.75rem 0;
 }
+
 .public-root #community .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
+  gap: 1.3125rem;
   padding: 0;
   list-style: none;
 }
+
 .public-root #community .c-card {
   position: relative;
   border-radius: 16px;
-  padding: 14px;
+  padding: 1.3125rem;
   background: linear-gradient(135deg, #2b0016, #5a1232);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
 }
+
 .public-root #community .c-card::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
+  padding: 0.09375rem;
   background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
+
 .public-root #community .c-title {
-  margin: 0 0 6px;
+  margin: 0 0 0.5625rem;
   background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
 .public-root #community .c-hdr {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
 .public-root #community .tag {
   color: #ffd700;
   font-weight: 800;
 }
+
 .public-root #community .meta {
   display: flex;
-  gap: 10px;
+  gap: 0.9375rem;
   flex-wrap: wrap;
   opacity: 0.9;
 }
+
 .public-root #community .actions {
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
-/* ===== Admin: Community ===== */
 .admin-skin #community-admin .filters {
   display: flex;
-  gap: 10px;
+  gap: 0.9375rem;
   flex-wrap: wrap;
-  margin: 8px 0;
+  margin: 0.75rem 0;
 }
+
 .admin-skin #community-admin .adm-table {
   width: 100%;
   border-collapse: collapse;
 }
+
 .admin-skin #community-admin .adm-table th,
 .admin-skin #community-admin .adm-table td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 8px;
+  border-bottom: 0.09375rem solid rgba(255, 255, 255, 0.12);
+  padding: 0.75rem;
 }
+
 .admin-skin #community-admin .adm-table td.actions {
   white-space: nowrap;
 }
 
-/* זהב + גודל בסיסי */
 .swiper-button-prev,
 .swiper-button-next {
-  --swiper-navigation-color: #d4a017; /* זהב */
-  --swiper-navigation-size: 48px; /* גדול מעט יותר */
-  transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
-  filter: drop-shadow(0 0 2px rgba(212, 160, 23, 0.4)); /* “עיבוי” קל */
+  --swiper-navigation-color: #d4a017;
+  --swiper-navigation-size: 48px;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease,
+    filter 0.2s ease;
+  filter: drop-shadow(0 0 2px rgba(212, 160, 23, 0.4));
 }
 
-/* הובר: יותר גדול ובהיר */
 .swiper-button-prev:hover,
 .swiper-button-next:hover {
-  color: #ffd24d; /* זהב בהיר */
+  color: #ffd24d;
   transform: scale(1.18);
   filter: drop-shadow(0 0 6px rgba(255, 210, 77, 0.55));
 }

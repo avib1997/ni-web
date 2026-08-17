@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import PrayersEditorModal from './prayers-editor-modal'
 import PrayersHelpDialog from './PrayersHelpDialog'
+import { LS, load } from '../types'
 
 type PrayersApiResponse = {
   rows: PrayerRow[]
@@ -66,7 +67,7 @@ export default function PrayersAdminView() {
 
   const [helpOpen, setHelpOpen] = useState(false) // ← חדש
 
-  const weekdayRef = useRef<HTMLElement | null>(null)
+  // const weekdayRef = useRef<HTMLElement | null>(null)
   const shabbatRef = useRef<HTMLElement | null>(null)
 
   const fetchParsha = useCallback(async () => {
@@ -176,11 +177,36 @@ export default function PrayersAdminView() {
         setWeekdayNote(data.weekdayNote ?? '')
       } catch (e) {
         console.error('FAILED to load /api/prayers', e)
-        setPrayersMap({})
-        setDisplayNames({})
-        setShabbatExtras(undefined)
-        setShabbatLayout(undefined)
-        setWeekdayNote('')
+
+        const localRows = load(LS.PRAYERS, [] as PrayerRow[])
+        const localMeta = load(
+          LS.META,
+          {} as {
+            displayNames?: DisplayNames
+            shabbatExtras?: ShabbatExtras
+            shabbatLayout?: ShabbatBlock[]
+            weekdayNote?: string
+          }
+        )
+
+        console.log('[prayers-admin-view] local rows raw =', localRows)
+        console.log('[prayers-admin-view] local meta raw =', localMeta)
+
+        const localMap: Partial<Record<DayType, PrayerRow>> = {}
+        for (const r of localRows) {
+          const key = normalizeDayType(r.dayType as string)
+          if (!key) continue
+          localMap[key] = { ...r, dayType: key }
+        }
+
+        console.log('[prayers-admin-view] local map normalized =', localMap)
+        console.log('[prayers-admin-view] local shabbat layout =', localMeta.shabbatLayout)
+
+        setPrayersMap(localMap)
+        setDisplayNames(localMeta.displayNames ?? {})
+        setShabbatExtras(localMeta.shabbatExtras)
+        setShabbatLayout(localMeta.shabbatLayout)
+        setWeekdayNote(localMeta.weekdayNote ?? '')
       } finally {
         setLoadingData(false)
       }
@@ -306,7 +332,11 @@ export default function PrayersAdminView() {
   //   void updateShabbatByZmanimAndParsha()
   // }, [loadingData, updateShabbatByZmanimAndParsha])
 
-  const label = (n: 'shacharit' | 'mincha' | 'maariv') => displayNames[n]?.trim() || (n === 'shacharit' ? 'שחרית' : n === 'mincha' ? 'מנחה' : 'מעריב')
+  // const label = (n: 'shacharit' | 'mincha' | 'maariv') =>
+  //   displayNames[n]?.trim() ||
+  //   (n === 'shacharit' ? 'שחרית'
+  //   : n === 'mincha' ? 'מנחה'
+  //   : 'מעריב')
   const splitAB = (s?: string) =>
     (s ?? '')
       .split(/[|,/]+/)
@@ -315,63 +345,62 @@ export default function PrayersAdminView() {
       .slice(0, 10)
   const firstTime = (s?: string) => splitAB(s)[0] || ''
   const timesFrom = (v?: string) => splitAB(v)
-  const hasAnyTimes = (row?: PrayerRow) => !!row && (row.shacharit?.trim() || row.mincha?.trim() || row.maariv?.trim())
+  // const hasAnyTimes = (row?: PrayerRow) => !!row && (row.shacharit?.trim() || row.mincha?.trim() || row.maariv?.trim())
   const hasAnyShabbatContent = ({ fri, shab, extras, layout }: { fri?: PrayerRow; shab?: PrayerRow; extras?: ShabbatExtras; layout?: ShabbatBlock[] }) => {
     if (layout?.length) return layout.some((b) => (b.kind === 'PRAYER' && !!b.value?.trim()) || (b.kind === 'NOTE' && !!b.text?.trim()))
     return Boolean(
       firstTime(fri?.mincha) ||
-        firstTime(fri?.maariv) ||
-        shab?.shacharit?.trim() ||
-        shab?.mincha?.trim() ||
-        extras?.kiddushaNote1?.trim() ||
-        extras?.kiddushaNote2?.trim() ||
-        extras?.kiddushaRabba?.trim() ||
-        extras?.avotBanin?.trim() ||
-        extras?.motzashA?.trim() ||
-        extras?.motzashB?.trim()
+      firstTime(fri?.maariv) ||
+      shab?.shacharit?.trim() ||
+      shab?.mincha?.trim() ||
+      extras?.kiddushaNote1?.trim() ||
+      extras?.kiddushaNote2?.trim() ||
+      extras?.kiddushaRabba?.trim() ||
+      extras?.avotBanin?.trim() ||
+      extras?.motzashA?.trim() ||
+      extras?.motzashB?.trim()
     )
   }
 
-  function BoardList({ row }: { row?: PrayerRow }) {
-    const times = (k: 'shacharit' | 'mincha' | 'maariv') => splitAB(row?.[k])
-    const items = [
-      { title: label('shacharit'), vals: times('shacharit') },
-      { title: label('mincha'), vals: times('mincha') },
-      { title: label('maariv'), vals: times('maariv') }
-    ]
-    return (
-      <ul className="board-list">
-        {items.map(({ title, vals }) => (
-          <li key={title}>
-            <div className="board-row">
-              <div className="board-row__label">{title}</div>
-              <div className="board-dots" />
-              <div className="board-row__times">
-                {vals.length === 0 ? (
-                  <span>—</span>
-                ) : vals.length === 1 ? (
-                  <span className="slot-pill">{vals[0]}</span>
-                ) : (
-                  <>
-                    <span className="first-time">
-                      <b>מנין א׳&nbsp;:</b> {vals[0]}
-                    </span>
-                    <div className="more-times">
-                      {vals.slice(1).map((t, i) => (
-                        <div key={`${title}-more-${i}`}>
-                          <b>מנין {['ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳'][i] || i + 2}&nbsp;:</b> {t}
-                        </div>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  // function BoardList({ row }: { row?: PrayerRow }) {
+  //   const times = (k: 'shacharit' | 'mincha' | 'maariv') => splitAB(row?.[k])
+  //   const items = [
+  //     { title: label('shacharit'), vals: times('shacharit') },
+  //     { title: label('mincha'), vals: times('mincha') },
+  //     { title: label('maariv'), vals: times('maariv') }
+  //   ]
+  //   return (
+  //     <ul className="board-list">
+  //       {items.map(({ title, vals }) => (
+  //         <li key={title}>
+  //           <div className="board-row">
+  //             <div className="board-row__label">{title}</div>
+  //             <div className="board-dots" />
+  //             <div className="board-row__times">
+  //               {vals.length === 0 ?
+  //                 <span>—</span>
+  //               : vals.length === 1 ?
+  //                 <span className="slot-pill">{vals[0]}</span>
+  //               : <>
+  //                   <span className="first-time">
+  //                     <b>מנין א׳&nbsp;:</b> {vals[0]}
+  //                   </span>
+  //                   <div className="more-times">
+  //                     {vals.slice(1).map((t, i) => (
+  //                       <div key={`${title}-more-${i}`}>
+  //                         <b>מנין {['ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳'][i] || i + 2}&nbsp;:</b> {t}
+  //                       </div>
+  //                     ))}
+  //                   </div>
+  //                 </>
+  //               }
+  //             </div>
+  //           </div>
+  //         </li>
+  //       ))}
+  //     </ul>
+  //   )
+  // }
 
   function ShabbatTemplate({ fri, shab, extras, layout }: { fri?: PrayerRow; shab?: PrayerRow; extras?: ShabbatExtras; layout?: ShabbatBlock[] }) {
     if (layout?.length) {
@@ -397,12 +426,11 @@ export default function PrayersAdminView() {
                 <div className="shab-label">{b.name ?? ''}</div>
                 <div className="shab-dots" />
                 <div className="shab-time">
-                  {vals.length === 0 ? (
+                  {vals.length === 0 ?
                     '—'
-                  ) : vals.length === 1 ? (
+                  : vals.length === 1 ?
                     vals[0]
-                  ) : (
-                    <>
+                  : <>
                       <span className="first-time">
                         <b>מנין א׳&nbsp;:</b> {vals[0]}
                       </span>
@@ -414,7 +442,7 @@ export default function PrayersAdminView() {
                         ))}
                       </div>
                     </>
-                  )}
+                  }
                 </div>
               </div>
             )
@@ -488,12 +516,11 @@ export default function PrayersAdminView() {
               <div className="shab-label">{r.label}</div>
               <div className="shab-dots" />
               <div className="shab-time">
-                {vals.length === 0 ? (
+                {vals.length === 0 ?
                   '—'
-                ) : vals.length === 1 ? (
+                : vals.length === 1 ?
                   vals[0]
-                ) : (
-                  <>
+                : <>
                     <span className="first-time">
                       <b>מנין א׳&nbsp;:</b> {vals[0]}
                     </span>
@@ -505,7 +532,7 @@ export default function PrayersAdminView() {
                       ))}
                     </div>
                   </>
-                )}
+                }
               </div>
             </div>
           )
@@ -514,140 +541,140 @@ export default function PrayersAdminView() {
     )
   }
 
-  const openWeekday = (mode: 'preview' | 'print') => {
-    const card = weekdayRef.current
-    if (!card) return
+  // const openWeekday = (mode: 'preview' | 'print') => {
+  //   const card = weekdayRef.current
+  //   if (!card) return
 
-    const listHTML = card.querySelector('.board-list')?.outerHTML ?? ''
-    const noteHTML = weekdayNote.trim() ? `<div class="note"><pre>${dotBreak(weekdayNote)}</pre></div>` : ''
-    const heroSrc = `${location.origin}/hero-banner.png`
-    const today = new Date().toLocaleDateString('he-IL', { day: '2-digit', month: 'long', year: 'numeric' })
+  //   const listHTML = card.querySelector('.board-list')?.outerHTML ?? ''
+  //   const noteHTML = weekdayNote.trim() ? `<div class="note"><pre>${dotBreak(weekdayNote)}</pre></div>` : ''
+  //   const heroSrc = `${location.origin}/hero-banner.png`
+  //   const today = new Date().toLocaleDateString('he-IL', { day: '2-digit', month: 'long', year: 'numeric' })
 
-    const html = buildWeekdayHTML({ listHTML, noteHTML, heroSrc, today, preview: mode === 'preview' })
+  //   const html = buildWeekdayHTML({ listHTML, noteHTML, heroSrc, today, preview: mode === 'preview' })
 
-    const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }))
-    window.open(url, '_blank', 'noopener,noreferrer,width=900,height=1000')
-  }
+  //   const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }))
+  //   window.open(url, '_blank', 'noopener,noreferrer,width=900,height=1000')
+  // }
 
   // const printWeekday = () => openWeekday('print')
 
-  function buildWeekdayHTML({ listHTML, noteHTML, heroSrc, today, preview }: { listHTML: string; noteHTML: string; heroSrc: string; today: string; preview: boolean }) {
-    return `<!doctype html><html lang="he" dir="rtl"><head>
-<meta charset="utf-8"><title>זמני תפילה – ימי חול</title>
-<style>
-:root{ --fs:30px; --fs-note:22px; }
-@page { size: A4; margin: 0; }  /* בלי מרווחי מדפסת */
-*{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:auto; }
-body, html, div, span, h1, h2, h3, h4, h5, h6, p, pre, ul, li, button { font-family:auto !important; }
-html,body{ margin:0; height:100%; background:#f7f7f7; color:#111; }
-img{ max-width:100%; display:block }
-.page{
-  width:210mm; height:297mm; margin:0 auto; padding:10mm; border-radius:25px;
-  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#b5b5b5,#3a3a3a) border-box;
-  border:6px solid transparent; box-shadow:0 0 0 1px #9a9a9a inset;
-  overflow:hidden; display:flex; flex-direction:column; gap:6mm; page-break-inside:avoid; break-inside:avoid-page;
-}
-.header{ text-align:center; margin-top:2mm }
-.logo{ width:100%; max-height:40mm; object-fit:contain; margin:0 auto 4mm }
+//   function buildWeekdayHTML({ listHTML, noteHTML, heroSrc, today, preview }: { listHTML: string; noteHTML: string; heroSrc: string; today: string; preview: boolean }) {
+//     return `<!doctype html><html lang="he" dir="rtl"><head>
+// <meta charset="utf-8"><title>זמני תפילה – ימי חול</title>
+// <style>
+// :root{ --fs:30px; --fs-note:22px; }
+// @page { size: A4; margin: 0; }  /* בלי מרווחי מדפסת */
+// *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:auto; }
+// body, html, div, span, h1, h2, h3, h4, h5, h6, p, pre, ul, li, button { font-family:auto !important; }
+// html,body{ margin:0; height:100%; background:#f7f7f7; color:#111; }
+// img{ max-width:100%; display:block }
+// .page{
+//   width:210mm; height:297mm; margin:0 auto; padding:10mm; border-radius:25px;
+//   background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#b5b5b5,#3a3a3a) border-box;
+//   border:6px solid transparent; box-shadow:0 0 0 1px #9a9a9a inset;
+//   overflow:hidden; display:flex; flex-direction:column; gap:6mm; page-break-inside:avoid; break-inside:avoid-page;
+// }
+// .header{ text-align:center; margin-top:2mm }
+// .logo{ width:100%; max-height:40mm; object-fit:contain; margin:0 auto 4mm }
 
-/* כותרת פנימית */
-.inner-header{ text-align:center; justify-content:center; margin:0 0 8px }
-.inner-title{ font-weight:900; font-size:var(--fs); letter-spacing:.2px ;justify-self: center;}
-.inner-subtitle{ font-weight:600; font-size:13px; opacity:.8; margin-top:2px }
-.inner-rule{ height:1px; background:#e2e2e2; margin:6px 0 10px }
+// /* כותרת פנימית */
+// .inner-header{ text-align:center; justify-content:center; margin:0 0 8px }
+// .inner-title{ font-weight:900; font-size:var(--fs); letter-spacing:.2px ;justify-self: center;}
+// .inner-subtitle{ font-weight:600; font-size:13px; opacity:.8; margin-top:2px }
+// .inner-rule{ height:1px; background:#e2e2e2; margin:6px 0 10px }
 
-/* רשימה ויישור בייסליין */
-.card{ border:2px solid #c9c9c9; border-radius:25px; background:#fff; padding:10px 12px; }
-.board-list{ list-style:none; padding:20px; margin:20px; display:grid; gap:10px }
-.board-row{ display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; gap:0; padding:3px 0; }
-.board-row__label{ font-weight:800; font-size:var(--fs); padding-inline-end:10px; white-space:nowrap; align-self:baseline; }
-.board-dots{ height:0; align-self:baseline; border-bottom:1.6px dotted currentColor; opacity:.95; position:relative; top:.22em; margin:0; }
-.board-row__times{ font-weight:900; font-size:var(--fs); padding-inline-start:10px; align-self:baseline; }
-.board-row__times .first-time{ display:inline; }
-.board-row__times .more-times{ display:grid; gap:4px; margin-top:4px; }
+// /* רשימה ויישור בייסליין */
+// .card{ border:2px solid #c9c9c9; border-radius:25px; background:#fff; padding:10px 12px; }
+// .board-list{ list-style:none; padding:20px; margin:20px; display:grid; gap:10px }
+// .board-row{ display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; gap:0; padding:3px 0; }
+// .board-row__label{ font-weight:800; font-size:var(--fs); padding-inline-end:10px; white-space:nowrap; align-self:baseline; }
+// .board-dots{ height:0; align-self:baseline; border-bottom:1.6px dotted currentColor; opacity:.95; position:relative; top:.22em; margin:0; }
+// .board-row__times{ font-weight:900; font-size:var(--fs); padding-inline-start:10px; align-self:baseline; }
+// .board-row__times .first-time{ display:inline; }
+// .board-row__times .more-times{ display:grid; gap:4px; margin-top:4px; }
 
-.slot-pill{ display:inline-block; vertical-align:baseline; line-height:1.15; font-size:inherit; padding:1px 6px; border:1px solid #777; border-radius:6px; }
+// .slot-pill{ display:inline-block; vertical-align:baseline; line-height:1.15; font-size:inherit; padding:1px 6px; border:1px solid #777; border-radius:6px; }
 
-.note{ margin-top:8px; text-align:center; font-weight:800; font-size:25px }
-.note pre{ margin:0; white-space:pre-wrap; font:inherit }
+// .note{ margin-top:8px; text-align:center; font-weight:800; font-size:25px }
+// .note pre{ margin:0; white-space:pre-wrap; font:inherit }
 
-.footer{ margin-top:auto; padding-top:6mm; border-top:1px solid #9a9a9a; text-align:center }
-.ft-title{ margin:0 0 3px; font-weight:900; font-size:15px }
-.footer .row{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; font-size:12.5px; line-height:1.4 }
-.footer .sep{ opacity:.5; margin:0 4px }
+// .footer{ margin-top:auto; padding-top:6mm; border-top:1px solid #9a9a9a; text-align:center }
+// .ft-title{ margin:0 0 3px; font-weight:900; font-size:15px }
+// .footer .row{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; font-size:12.5px; line-height:1.4 }
+// .footer .sep{ opacity:.5; margin:0 4px }
 
-@media print{
-  html, body{ margin:0; width:210mm; height:297mm; }
-  .page{ height:268mm; box-shadow:none; page-break-inside:avoid; page-break-after:avoid; }
-  .topbar{ display:none !important; }
-}
-.topbar{ position:sticky; top:0; text-align:center; margin:-6mm -8mm 6mm; padding:6px 0;
-  background:#f1f1f1; border-bottom:1px solid #ddd; font-size:12px; ${preview ? '' : 'display:none;'} }
-.btn{ display:inline-block; padding:6px 10px; border:1px solid #888; border-radius:6px; cursor:pointer }
-</style>
-</head>
-<body>
-  <div class="page">
-    <div class="topbar">${preview ? 'תצוגה מוקדמת — ' : ''}${preview ? '<button class="btn" onclick="window.print()">הדפס / הורד PDF</button>' : ''}</div>
-    <div class="header"><img src="${heroSrc}" alt="לוגו" class="logo" /></div>
+// @media print{
+//   html, body{ margin:0; width:210mm; height:297mm; }
+//   .page{ height:268mm; box-shadow:none; page-break-inside:avoid; page-break-after:avoid; }
+//   .topbar{ display:none !important; }
+// }
+// .topbar{ position:sticky; top:0; text-align:center; margin:-6mm -8mm 6mm; padding:6px 0;
+//   background:#f1f1f1; border-bottom:1px solid #ddd; font-size:12px; ${preview ? '' : 'display:none;'} }
+// .btn{ display:inline-block; padding:6px 10px; border:1px solid #888; border-radius:6px; cursor:pointer }
+// </style>
+// </head>
+// <body>
+//   <div class="page">
+//     <div class="topbar">${preview ? 'תצוגה מוקדמת — ' : ''}${preview ? '<button class="btn" onclick="window.print()">הדפס / הורד PDF</button>' : ''}</div>
+//     <div class="header"><img src="${heroSrc}" alt="לוגו" class="logo" /></div>
 
-    <div class="card">
-      <div class="inner-title">זמני התפילה – ימי חול</div>
-      ${listHTML}
-      <div class="inner-rule"></div>
-      ${noteHTML}
-    </div>
+//     <div class="card">
+//       <div class="inner-title">זמני התפילה – ימי חול</div>
+//       ${listHTML}
+//       <div class="inner-rule"></div>
+//       ${noteHTML}
+//     </div>
 
-    <div class="inner-header">
-      <div class="inner-subtitle">עודכן ב־${today}</div>
-      <div class="inner-rule"></div>
-    </div>
+//     <div class="inner-header">
+//       <div class="inner-subtitle">עודכן ב־${today}</div>
+//       <div class="inner-rule"></div>
+//     </div>
 
-    <div class="footer" aria-label="מידע תרומות">
-      <h2 class="ft-title">מידע תרומות</h2>
-      <div class="row">רחוב רב חנינא 17<span class="sep">|</span>רמת נתיבות ישראל<span class="sep">|</span>רמה ד׳ 4<span class="sep">|</span>בית שמש</div>
-      <div class="row">ע״ר: 580796092<span class="sep">|</span>בנק: מרכנתיל [17]<span class="sep">|</span>סניף: 725<span class="sep">|</span>חשבון: 0150025655<span class="sep">|</span>מספר קופה בנדרים: 4078</div>
-    </div>
-  </div>
+//     <div class="footer" aria-label="מידע תרומות">
+//       <h2 class="ft-title">מידע תרומות</h2>
+//       <div class="row">רחוב רב חנינא 17<span class="sep">|</span>רמת נתיבות ישראל<span class="sep">|</span>רמה ד׳ 4<span class="sep">|</span>בית שמש</div>
+//       <div class="row">ע״ר: 580796092<span class="sep">|</span>בנק: מרכנתיל [17]<span class="sep">|</span>סניף: 725<span class="sep">|</span>חשבון: 0150025655<span class="sep">|</span>מספר קופה בנדרים: 4078</div>
+//     </div>
+//   </div>
 
-  <script>
-  (function normalizeWeekdayTimes(){
-    document.querySelectorAll('.board-row').forEach(row=>{
-      const times = row.querySelector('.board-row__times');
-      if(!times) return;
-      const multi = times.querySelector(':scope > .board-multi, :scope > .more-times'); // תמיכה דו-כיוונית
-      if(!multi) return;
-      const first = multi.firstElementChild;
-      if(!first) return;
-      const span = document.createElement('span');
-      span.className = 'first-time';
-      span.innerHTML = first.innerHTML;
-      times.insertBefore(span, multi);
-      first.remove();
-      multi.classList.add('more-times');
-      (multi as HTMLElement).style.display = 'grid';
-      (multi as HTMLElement).style.gap = '4px';
-    });
-  })();
-  </script>
+//   <script>
+//   (function normalizeWeekdayTimes(){
+//     document.querySelectorAll('.board-row').forEach(row=>{
+//       const times = row.querySelector('.board-row__times');
+//       if(!times) return;
+//       const multi = times.querySelector(':scope > .board-multi, :scope > .more-times'); // תמיכה דו-כיוונית
+//       if(!multi) return;
+//       const first = multi.firstElementChild;
+//       if(!first) return;
+//       const span = document.createElement('span');
+//       span.className = 'first-time';
+//       span.innerHTML = first.innerHTML;
+//       times.insertBefore(span, multi);
+//       first.remove();
+//       multi.classList.add('more-times');
+//       (multi as HTMLElement).style.display = 'grid';
+//       (multi as HTMLElement).style.gap = '4px';
+//     });
+//   })();
+//   </script>
 
-  <script>
-  (function autoFit(){
-    const page = document.querySelector('.page');
-    const root = document.documentElement;
-    let fs = 30, MIN=12, MAX=34;
-    const set = v => { root.style.setProperty('--fs', v+'px'); root.style.setProperty('--fs-note',(v*0.73)+'px'); };
-    set(fs);
-    let guard=0;
-    while(page.scrollHeight > page.clientHeight && fs>MIN && guard++<200){ set(--fs); }
-    guard=0;
-    while(page.scrollHeight <= page.clientHeight-12 && fs<MAX && guard++<200){ set(++fs); }
-    if (!${preview ? 'true' : 'false'}) { window.print(); setTimeout(()=>window.close(),600); }
-  })();
-  </script>
+//   <script>
+//   (function autoFit(){
+//     const page = document.querySelector('.page');
+//     const root = document.documentElement;
+//     let fs = 30, MIN=12, MAX=34;
+//     const set = v => { root.style.setProperty('--fs', v+'px'); root.style.setProperty('--fs-note',(v*0.73)+'px'); };
+//     set(fs);
+//     let guard=0;
+//     while(page.scrollHeight > page.clientHeight && fs>MIN && guard++<200){ set(--fs); }
+//     guard=0;
+//     while(page.scrollHeight <= page.clientHeight-12 && fs<MAX && guard++<200){ set(++fs); }
+//     if (!${preview ? 'true' : 'false'}) { window.print(); setTimeout(()=>window.close(),600); }
+//   })();
+//   </script>
 
-</body></html>`
-  }
+// </body></html>`
+//   }
 
   const openShabbat = (mode: 'preview' | 'print') => {
     const card = shabbatRef.current
@@ -786,23 +813,23 @@ img{ max-width:100%; display:block }
   }
 
   return (
-    <section className="card" id="board-admin">
+    <section id="board-admin">
       <div
-        className="h2"
+        className="prayers-admin-header"
         style={{
           position: 'relative',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          paddingInline: '60px', // מקום לכפתורים משני הצדדים
+          paddingInline: '60px',
           minHeight: 40,
-          width: '100%', // חדש – מתוח על כל רוחב הכרטיס
-          justifySelf: 'stretch' // חשוב אם האבא הוא grid
+          width: '100%',
+          justifySelf: 'stretch'
         }}
       >
         <button
           type="button"
-          className="icon-btn icon-btn--edit" // בלי edit-fab
+          className="icon-btn icon-btn--edit"
           onClick={() => setOpen(true)}
           aria-label="עריכה"
           title="עריכת זמני תפילה"
@@ -818,7 +845,6 @@ img{ max-width:100%; display:block }
             <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
           </svg>
         </button>
-        <span>לוח זמני תפילה</span>
         <button
           type="button"
           className="btn btn--secondary"
@@ -847,66 +873,58 @@ img{ max-width:100%; display:block }
           הסבר לגבאי
         </button>
       </div>
-
-      <div className="board-grid" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 16 }}>
-        {/* ימות החול */}
+      <div className="h2 board-main-title">זמני התפילות שב&quot;ק פרשת {parsha || '—'}</div>
+      <div className="board-grid prayers-admin-grid">
+        {/* Weekday hidden for now */}
+        {/*
         <article className="board-card" ref={weekdayRef}>
           <header className="board-title">תפילות חול</header>
           <div style={{ gap: 12, display: 'flex' }}>
             <button type="button" className="btn print-btn" onClick={() => openWeekday('print')}>
               להדפסה ימי חול
             </button>
-            {/* <button type="button" className="btn print-btn" onClick={() => openWeekday('preview')}>
-              תצוגה מוקדמת
-            </button> */}
           </div>
-          {loading ? (
+          {loading ?
             <div className="pb-loading">
               <div className="pb-spin" aria-label="טוען ימי חול" />
             </div>
-          ) : (
-            <>
-              {hasAnyTimes(prayersMap.WEEKDAY) ? <BoardList row={prayersMap.WEEKDAY} /> : <p style={{ margin: 0, color: '#666' }}>לא הוזנו זמני תפילה לימות החול.</p>}
-              {weekdayNote.trim() ? (
+          : <>
+              {hasAnyTimes(prayersMap.WEEKDAY) ?
+                <BoardList row={prayersMap.WEEKDAY} />
+              : <p style={{ margin: 0, color: '#666' }}>לא הוזנו זמני תפילה לימות החול.</p>}
+              {weekdayNote.trim() ?
                 <div className="time-pill" style={{ marginTop: 10, width: '100%' }}>
                   <div className="time-value" style={{ textAlign: 'center' }}>
                     <pre style={{ whiteSpace: 'pre-wrap', margin: 0, fontFamily: 'inherit' }}>{dotBreak(weekdayNote)}</pre>
                   </div>
                 </div>
-              ) : null}
+              : null}
             </>
-          )}
+          }
         </article>
-
+        */}
         {/* שבת/חג */}
-        <article className="board-card" ref={shabbatRef}>
-          <div style={{ gap: 12, display: 'flex', flexWrap: 'wrap' }}>
-            <button type="button" className="btn print-btn" onClick={() => openShabbat('print')}>
-              להדפסה שבת/חג
-            </button>
-            {/* <button type="button" className="btn print-btn" onClick={() => openShabbat('preview')}>
-              תצוגה מוקדמת
-            </button> */}
-            <button type="button" className="btn btn--secondary" onClick={() => void updateShabbatByZmanimAndParsha()}>
-              רענון זמנים
-            </button>
-          </div>
-          <header className="board-title">
-            תפילות שבת / חג
-            {parsha ? ` — ${parsha}` : ''}
-          </header>
-          {loading ? (
+        <article ref={shabbatRef}>
+          {loading ?
             <div className="pb-loading">
               <div className="pb-spin" aria-label="טוען שבת/חג" />
             </div>
-          ) : hasAnyShabbatContent({ fri: prayersMap.FRIDAY, shab: prayersMap.SHABBAT, extras: shabbatExtras, layout: shabbatLayout }) ? (
+          : hasAnyShabbatContent({ fri: prayersMap.FRIDAY, shab: prayersMap.SHABBAT, extras: shabbatExtras, layout: shabbatLayout }) ?
             <ShabbatTemplate fri={prayersMap.FRIDAY} shab={prayersMap.SHABBAT} extras={shabbatExtras} layout={shabbatLayout} />
-          ) : (
-            <p style={{ margin: 0, color: '#666' }}>לא הוזנו זמני/הודעות לשבת או חג.</p>
+          : <p style={{ margin: 0, color: '#666' }}>לא הוזנו זמני/הודעות לשבת או חג.</p>}
+
+          {!loading && (
+            <div className="board-actions">
+              <button type="button" className="btn print-btn" onClick={() => openShabbat('print')}>
+                להדפסה שבת/חג
+              </button>
+              <button type="button" className="btn btn--secondary" onClick={() => void updateShabbatByZmanimAndParsha()}>
+                רענון זמנים
+              </button>
+            </div>
           )}
         </article>
       </div>
-
       <PrayersEditorModal
         open={open}
         onClose={() => {
@@ -914,9 +932,7 @@ img{ max-width:100%; display:block }
           setTimeout(() => location.reload(), 200)
         }}
       />
-
       <PrayersHelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} />
-
       <style jsx>{`
         .edit-fab {
           position: sticky;
@@ -1013,57 +1029,160 @@ img{ max-width:100%; display:block }
         }
 
         .shab-board {
-          list-style: none;
-          padding: 20px;
-          margin: 20px;
           display: grid;
-          gap: 10px;
+          margin: 0.9375rem;
+          padding: 0.9375rem;
+          gap: 0.9375rem;
+          list-style: none;
         }
+
+        .board-main-title {
+          font-size: clamp(1.35rem, 3.2vw, 2.9rem);
+          line-height: 1.05;
+          font-weight: 900;
+          background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: transparent;
+          text-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.18),
+            0 2px 0 rgba(15, 28, 48, 0.16),
+            0 0 4px rgba(255, 215, 0, 0.35);
+        }
+
+        :global(#board-admin) {
+          margin: 1.5rem 0;
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          overflow: visible;
+        }
+
+        :global(#board-admin::before),
+        :global(#board-admin::after) {
+          content: none !important;
+          display: none !important;
+        }
+
+        .prayers-admin-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .board-actions {
+          display: flex;
+          gap: 12px;
+          justify-self: center;
+          margin-top: 1rem;
+          flex-wrap: wrap;
+        }
+
         .board-subtitle {
           grid-column: 1 / -1;
           text-align: center;
-          font-weight: 900;
-          font-size: 36px;
-          margin: 8px 0 4px;
-          text-decoration: underline;
-          underline-offset: 6px;
+          font-weight: 700;
+          color: #2c4466;
+          -webkit-text-fill-color: #2c4466;
+          margin: clamp(0.4rem, 0.9vw, 0.5625rem) 0;
+          justify-self: center;
+          font-size: clamp(0.95rem, 1.05vw, 1.05rem);
         }
+
+        .shab-board {
+          display: grid;
+          margin: clamp(0.65rem, 1.25vw, 0.9375rem);
+          padding: clamp(0.65rem, 1.25vw, 0.9375rem);
+        }
+
         .shab-row {
+          --shab-scale-size: calc(clamp(1.35rem, 3.2vw, 2.9rem) * 0.6);
+          font-size: var(--shab-scale-size);
           display: grid;
           grid-template-columns: auto 1fr auto;
           align-items: baseline;
-          gap: 0;
-          padding: 2px 0;
+          gap: clamp(0.65rem, 1.25vw, 0.9375rem);
+          padding: clamp(0.75rem, 1.3vw, 0.9375rem) clamp(1.1rem, 2.6vw, 1.875rem);
         }
+
         .shab-label {
-          font-weight: 800;
-          font-size: 30px;
-          padding-inline-end: 8px;
+          font-weight: 700;
+          font-size: var(--shab-scale-size);
           white-space: nowrap;
-          align-self: baseline;
         }
+
+        .shab-time {
+          font-weight: 800;
+          font-size: var(--shab-scale-size);
+        }
+
         .shab-dots {
           height: 0;
+          border-bottom: max(0.96px, calc(var(--shab-scale-size) * 0.055)) dotted currentColor;
+          opacity: 0.5;
           align-self: baseline;
-          border-bottom: 1.6px dotted currentColor;
-          opacity: 0.95;
           position: relative;
           top: 0.22em;
           margin: 0;
+          background: none;
         }
-        .shab-time {
-          font-weight: 900;
-          font-size: 30px;
-          padding-inline-start: 8px;
-          align-self: baseline;
-        }
+
         .shab-time .first-time {
           display: inline;
         }
+
         .shab-time .more-times {
           display: grid;
-          gap: 4px;
-          margin-top: 4px;
+          gap: clamp(0.2rem, 0.55vw, 4px);
+          margin-top: clamp(0.2rem, 0.55vw, 4px);
+        }
+
+        .shab-note {
+          margin: clamp(0.4rem, 0.9vw, 0.5625rem) clamp(0.95rem, 2vw, 1.3125rem) 0;
+          padding: clamp(0.75rem, 1.4vw, 0.9375rem) clamp(0.9rem, 1.8vw, 1.125rem);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.05);
+          font-weight: 600;
+          text-align: center;
+          grid-column: 1 / -1;
+        }
+
+        .shab-note pre {
+          white-space: pre-wrap;
+          margin: 0;
+          font-family: inherit;
+          font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+          line-height: 1.6;
+          text-align: center;
+        }
+
+        .prayers-admin-title {
+          background: linear-gradient(90deg, #ffd700, #fff1b8, #d4a017);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          text-shadow: 0 0 10px rgba(255, 215, 0, 0.22);
+          font-size: clamp(1.5rem, 2.8vw, 2.7rem);
+          line-height: 1.08;
+          font-weight: 900;
+        }
+
+        @media (min-width: 1100px) {
+          .prayers-admin-grid {
+            grid-template-columns: minmax(0, 1fr);
+            align-items: start;
+          }
+
+          .prayers-admin-header {
+            min-height: 64px;
+            padding-inline: 96px;
+            margin-bottom: 8px;
+          }
         }
       `}</style>
     </section>

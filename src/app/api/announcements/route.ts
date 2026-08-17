@@ -1,8 +1,7 @@
 // src/app/api/announcements/route.ts
 import { NextResponse } from 'next/server'
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
-import { DynamoDBDocumentClient, ScanCommand, PutCommand, DeleteCommand } from '@aws-sdk/lib-dynamodb'
-
+import { DynamoDBDocumentClient, ScanCommand, PutCommand, DeleteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
 type Announcement = {
   id: string
   title: string
@@ -56,6 +55,41 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ ok: true })
   } catch {
     return NextResponse.json({ error: 'Delete failed' }, { status: 500 })
+  }
+}
+
+export async function PUT(req: Request) {
+  const body = (await req.json().catch(() => null)) as { id?: string; title?: string; content?: string } | null
+  const id = String(body?.id ?? '').trim()
+  const title = String(body?.title ?? '').trim()
+  const content = String(body?.content ?? '').trim()
+
+  if (!id || !title || !content) {
+    return NextResponse.json({ error: 'id, title ו-content חובה' }, { status: 400 })
+  }
+
+  try {
+    await client.send(
+      new UpdateCommand({
+        TableName: TABLE,
+        Key: { id },
+        UpdateExpression: 'SET title = :title, body = :body',
+        ExpressionAttributeValues: {
+          ':title': title,
+          ':body': content
+        },
+        ReturnValues: 'ALL_NEW'
+      })
+    )
+
+    return NextResponse.json({
+      id,
+      title,
+      body: content,
+      createdAt: new Date().toISOString()
+    })
+  } catch {
+    return NextResponse.json({ error: 'Update failed' }, { status: 500 })
   }
 }
 

@@ -127,14 +127,19 @@ export default function CommunitySection() {
       <style jsx>{`
         .filters {
           display: grid;
-          grid-template-columns: 1fr 180px 180px auto;
-          gap: 8px;
-          margin-bottom: 10px;
+          grid-template-columns:
+            1fr clamp(12.5rem, 18vw, 16.875rem)
+            clamp(12.5rem, 18vw, 16.875rem)
+            auto; /* היה 180px → ×1.5 */
+          gap: clamp(0.75rem, 1.6vw, 0.9rem); /* היה 8px → ×1.5 */
+          margin-bottom: clamp(0.94rem, 2vw, 1.125rem); /* היה 10px → ×1.5 */
         }
+
         .chk {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: clamp(0.56rem, 1.4vw, 0.7rem); /* היה 6px → ×1.5 */
+          font-size: clamp(1rem, 1.4vw, 1.1rem);
         }
 
         .grid {
@@ -142,37 +147,39 @@ export default function CommunitySection() {
           margin: 0;
           padding: 0;
           display: grid;
-          gap: 10px;
-          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: clamp(0.94rem, 2vw, 1.125rem); /* היה 10px → ×1.5 */
+          grid-template-columns: repeat(auto-fit, minmax(clamp(26.25rem, 32vw, 28.75rem), 1fr)); /* היה 280px → ×1.5 */
         }
 
         .c-card {
-          padding: 10px 12px;
-          border-radius: 14px;
+          padding: clamp(0.94rem, 2vw, 1.125rem) clamp(1.1rem, 2.4vw, 1.3rem); /* היה 10px 12px → ×1.5 */
+          border-radius: clamp(1.3rem, 2.6vw, 1.5rem); /* היה 14px → ×1.5 */
           background: rgba(255, 255, 255, 0.06);
           box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 14px rgba(0, 0, 0, 0.28);
           display: grid;
-          gap: 8px;
+          gap: clamp(0.75rem, 1.6vw, 0.9rem); /* היה 8px → ×1.5 */
         }
 
         .c-hdr {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: clamp(0.75rem, 1.6vw, 0.9rem); /* היה 8px → ×1.5 */
           justify-content: space-between;
         }
+
         .c-title {
           margin: 0;
           font-weight: 800;
-          font-size: 16px;
+          font-size: clamp(1.5rem, 1.8vw, 1.65rem); /* היה 16px → ×1.5 */
           line-height: 1.2;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
+
         .tag {
           flex-shrink: 0;
-          font-size: 12px;
+          font-size: clamp(1.05rem, 1.4vw, 1.15rem); /* היה 12px → ×1.5 */
           font-weight: 800;
           color: #ffd700;
           opacity: 0.9;
@@ -180,7 +187,7 @@ export default function CommunitySection() {
 
         .desc {
           margin: 0;
-          font-size: 13px;
+          font-size: clamp(1.2rem, 1.6vw, 1.3rem); /* היה 13px → ×1.5 */
           line-height: 1.35;
           max-height: 2.7em;
           overflow: hidden;
@@ -193,42 +200,51 @@ export default function CommunitySection() {
         .rows {
           margin: 0;
         }
+
         .row {
           display: grid;
-          grid-template-columns: 64px 1fr;
-          gap: 8px;
+          grid-template-columns: clamp(6rem, 10vw, 6.75rem) 1fr; /* היה 64px → ×1.5 */
+          gap: clamp(0.75rem, 1.6vw, 0.9rem); /* היה 8px → ×1.5 */
           align-items: baseline;
-          padding: 4px 0;
+          padding: clamp(0.375rem, 1vw, 0.5rem) 0; /* היה 4px → ×1.5 */
           border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
+
         .row:first-child {
           border-top: 0;
         }
+
         dt {
           font-weight: 800;
-          font-size: 12px;
+          font-size: clamp(1.05rem, 1.4vw, 1.15rem); /* היה 12px → ×1.5 */
           color: #e9e2d0;
           opacity: 0.9;
         }
+
         dd {
           margin: 0;
-          font-size: 13px;
+          font-size: clamp(1.2rem, 1.6vw, 1.3rem); /* היה 13px → ×1.5 */
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
+
         .link {
           text-decoration: none;
           color: #ffd700;
+          font-size: inherit;
         }
+
         .link:hover {
           text-decoration: underline;
         }
 
         .empty {
           opacity: 0.7;
-          margin: 8px 0 0;
+          margin: clamp(0.75rem, 1.6vw, 0.9rem) 0 0; /* היה 8px → ×1.5 */
+          font-size: clamp(1.05rem, 1.4vw, 1.15rem);
         }
+
         @media (max-width: 640px) {
           .filters {
             grid-template-columns: 1fr 1fr;

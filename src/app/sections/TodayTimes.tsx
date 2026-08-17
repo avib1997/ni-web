@@ -124,7 +124,7 @@ export default function TodayTimes() {
 
   return (
     <section className="card" id="today">
-      <div className="h2" style={{ marginBottom: 4 }}>
+      <div className="h2" style={{ marginBottom: '0.25rem', textAlign: 'center', fontSize: '1.8rem' }}>
         זמני היום
       </div>
       <div style={{ textAlign: 'center', marginBottom: 12 }}>
@@ -135,13 +135,13 @@ export default function TodayTimes() {
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             textShadow: '0 0 6px rgba(255,215,0,0.6)',
-            fontSize: '1.2rem',
+            fontSize: '2rem',
             marginBottom: 4
           }}
         >
           {hebLine}
         </div>
-        <div style={{ fontWeight: 600, color: '#ffd700', textShadow: '0 0 1px rgba(255,215,0,0.5)' }}>{gregLine}</div>
+        <div style={{ fontWeight: 600, color: '#ffd700', textShadow: '0 0 1px rgba(255,215,0,0.5)' , fontSize: '1.5rem' }}>{gregLine}</div>
       </div>
       <div className="times-wrap times-wrap--grid8" aria-label="זמני היום (הלכתיים)">
         {tiles.map(([label, val]) => (

@@ -1,16 +1,16 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next'
 import './globals.css'
-import { Heebo, Frank_Ruhl_Libre } from 'next/font/google'
-import ScrollTopLogo from '@/components/ScrollTopLogo'
-import ScrollLeftCredit from '@/components/ScrollLeftCredit'
+import {  Frank_Ruhl_Libre } from 'next/font/google'
+// import ScrollTopLogo from '@/components/ScrollTopLogo'
+// import ScrollLeftCredit from '@/components/ScrollLeftCredit'
 import EqualWeb from '@/components/EqualWeb'
 
-const heebo = Heebo({
-  subsets: ['hebrew', 'latin'],
-  weight: ['400', '500', '700', '800'],
-  display: 'swap'
-})
+// const heebo = Heebo({
+//   subsets: ['hebrew', 'latin'],
+//   weight: ['400', '500', '700', '800'],
+//   display: 'swap'
+// })
 
 const frank = Frank_Ruhl_Libre({
   subsets: ['hebrew', 'latin'],
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="alternate" hrefLang="he" href="https://netivot-israel.org" />
       </head>
       <body
-        className={`${heebo.className} ${frank.variable}`}
+        className={frank.variable}
         style={
           {
             ['--ni-bg']: '#ffffff',
@@ -76,8 +76,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           } as React.CSSProperties
         }
       >
-        <ScrollTopLogo />
-        <ScrollLeftCredit />
+        {/* <ScrollTopLogo />
+        <ScrollLeftCredit /> */}
         <EqualWeb />
 
         <div className="main-layer">{children}</div>

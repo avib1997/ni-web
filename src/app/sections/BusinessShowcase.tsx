@@ -51,14 +51,17 @@ export default function BusinessShowcase() {
       <h2 className="bs-title">🛍️ פרסום עסקים בקהילה</h2>
       <p className="bs-sub">במה לעסקים מהקהילה לחיזוק ותמיכה הדדית</p>
 
-      {err && <p style={{ textAlign: 'center', color: '#f6c' }}> {err} </p>}
+      {err && (
+        <p className="pb-msg pb-msg--error bs-error-msg" role="alert" aria-live="polite">
+          {err}
+        </p>
+      )}
 
-      {loading ? (
+      {loading ?
         <div className="bs-loader" role="status" aria-live="polite">
           <span className="sr-only">טוען…</span>
         </div>
-      ) : (
-        <div className="bs-grid">
+      : <div className="bs-grid">
           {items.map((it) => (
             <article key={it.id} className="bs-card">
               <button
@@ -72,7 +75,11 @@ export default function BusinessShowcase() {
                   const a = document.createElement('a')
                   a.href = URL.createObjectURL(blob)
                   // נסה לנחש סיומת
-                  const ext = blob.type === 'image/png' ? '.png' : blob.type === 'image/jpeg' ? '.jpg' : blob.type === 'image/webp' ? '.webp' : ''
+                  const ext =
+                    blob.type === 'image/png' ? '.png'
+                    : blob.type === 'image/jpeg' ? '.jpg'
+                    : blob.type === 'image/webp' ? '.webp'
+                    : ''
                   a.download = name + ext
                   document.body.appendChild(a)
                   a.click()
@@ -135,19 +142,20 @@ export default function BusinessShowcase() {
             </article>
           ))}
         </div>
-      )}
+      }
 
       {active && (
         <div className="bs-modal" role="dialog" aria-modal="true" onClick={() => setActive(null)}>
           <div className="bs-modal-inner" onClick={(e) => e.stopPropagation()}>
-            {/* סרגל עליון – מחוץ לתמונה */}
-            <div className="bs-modal-toolbar">
+            <div className="bs-modal-topbar">
               <button className="bs-modal-close" onClick={() => setActive(null)} aria-label="סגירה">
                 ✕
               </button>
+
               <div className="bs-modal-title" title={active.title}>
                 {active.title}
               </div>
+
               <button
                 className="bs-modal-download"
                 onClick={async () => {
@@ -157,7 +165,11 @@ export default function BusinessShowcase() {
                   const blob = await res.blob()
                   const a = document.createElement('a')
                   a.href = URL.createObjectURL(blob)
-                  const ext = blob.type === 'image/png' ? '.png' : blob.type === 'image/jpeg' ? '.jpg' : blob.type === 'image/webp' ? '.webp' : ''
+                  const ext =
+                    blob.type === 'image/png' ? '.png'
+                    : blob.type === 'image/jpeg' ? '.jpg'
+                    : blob.type === 'image/webp' ? '.webp'
+                    : ''
                   a.download = name + ext
                   document.body.appendChild(a)
                   a.click()
@@ -171,16 +183,16 @@ export default function BusinessShowcase() {
               </button>
             </div>
 
-            {/* אזור התמונה בלבד */}
-            <div className="bs-modal-imgBox">
-              <Image src={active.url} alt={active.title} fill className="bs-modal-img" />
+            <div className="bs-modal-frame">
+              <div className="bs-modal-imgBox">
+                <Image src={active.url} alt={active.title} fill className="bs-modal-img" />
+              </div>
             </div>
           </div>
         </div>
       )}
 
       <style jsx>{`
-        /* אייקון פתיחה – לא חוסם אירועים כשהוא מוסתר */
         .bs-open-icon {
           position: absolute;
           inset: 0;
@@ -188,446 +200,433 @@ export default function BusinessShowcase() {
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 8px;
-          background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 3.35));
+          gap: clamp(0.55rem, 1vw, 0.8rem);
+          background: linear-gradient(180deg, rgba(8, 18, 34, 0.08), rgba(8, 18, 34, 0.58));
           cursor: pointer;
           color: #fff;
           opacity: 0;
-          transition: opacity 0.2s ease;
-          pointer-events: none; /* ← לא לוכד אירועים כשהוא מוסתר */
-        }
-        .bs-card:hover .bs-open-icon {
-          opacity: 1;
-          pointer-events: auto; /* ← רק על hover לוכד אירועים */
+          transition:
+            opacity 0.22s ease,
+            transform 0.22s ease;
+          pointer-events: none;
         }
 
-        /* אייקון SVG – גדול/לבן/“מודגש” */
-        .fs-icon {
-          width: 100px;
-          height: 100px;
-          transition: transform 1s ease;
+        .bs-card:hover .bs-open-icon {
+          opacity: 1;
+          pointer-events: auto;
         }
+
+        .fs-icon {
+          width: clamp(3.1rem, 4.5vw, 4.2rem);
+          height: clamp(3.1rem, 4.5vw, 4.2rem);
+          transition: transform 0.45s ease;
+        }
+
         .fs-icon .outline {
           fill: transparent;
         }
+
         .fs-icon .arrow {
-          fill: #fff; /* ← לבן */
-          stroke: #fff;
-          stroke-width: 1; /* ← “מודגש” עדין */
-          paint-order: stroke fill; /* שומר שה־stroke ייראה מעל */
+          fill: #f8f3e7;
+          stroke: #f8f3e7;
+          stroke-width: 1.5;
+          paint-order: stroke fill;
           filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
-          transition: transform 0.35s ease, fill 0.35s ease;
-        }
-        .fs-icon .tl,
-        .fs-icon .tr,
-        .fs-icon .bl,
-        .fs-icon .br {
-          transform: translate(0, 0);
+          transition: transform 0.3s ease;
         }
 
         .bs-card:hover .fs-icon {
-          transform: scale(1.08);
+          transform: scale(1.05);
         }
+
         .bs-card:hover .fs-icon .tl {
           transform: translate(-4px, -4px);
         }
+
         .bs-card:hover .fs-icon .tr {
           transform: translate(4px, -4px);
         }
+
         .bs-card:hover .fs-icon .bl {
           transform: translate(-4px, 4px);
         }
+
         .bs-card:hover .fs-icon .br {
           transform: translate(4px, 4px);
         }
 
-        /* טקסט “לפתיחה לחץ” */
         .bs-open-label {
           font-weight: 800;
-          font-size: 0.95rem;
-          padding: 0.25rem 0.5rem;
-          background: rgba(0, 0, 0, 0.45);
-          border: 1px solid rgba(255, 255, 255, 0.18);
-          border-radius: 0.6rem;
+          font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+          padding: 0.42rem 0.72rem;
+          background: rgba(12, 25, 43, 0.72);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 0.85rem;
           backdrop-filter: blur(4px);
         }
 
         #bs-scope .bs-loader {
-          margin: 24px auto 40px;
-          width: 52px;
-          height: 52px;
-          border: 3px solid rgba(255, 215, 0, 0.25);
-          border-top-color: var(--bs-gold);
+          margin: 2.25rem auto 3.75rem;
+          width: 4.1rem;
+          height: 4.1rem;
+          border: 4px solid rgba(255, 215, 0, 0.22);
+          border-top-color: #d7b56d;
           border-radius: 50%;
           animation: bs-spin 0.9s linear infinite;
         }
+
         @keyframes bs-spin {
           to {
             transform: rotate(360deg);
           }
         }
-        /* לנגישות: טקסט נסתר למסכים קוראים */
-        #bs-scope .sr-only {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          padding: 0;
-          margin: -1px;
-          overflow: hidden;
-          clip: rect(0, 0, 0, 0);
-          white-space: nowrap;
-          border: 0;
-        }
-        /* ========= VARS (שנה כאן שליטה מלאה) ========= */
-        #bs-scope {
-          --bs-bg: linear-gradient(135deg, #2b0016, #4a0f2f 48%, #2b0016);
-          --bs-text: #fff;
-          --bs-gold: #ffd700;
-          --bs-gold2: #fff3a6;
-          --bs-card-pad: 120px;
-          --bs-radius: 18px;
 
-          --bs-slide-w-desktop: min(20vw, 460px);
-          --bs-slide-w-mobile: min(64vw, 720px);
-          --bs-scale-rest: 0.72; /* סקייל לשקופיות בצדדים */
-          --bs-scale-active: 1; /* סקייל לשקופית באמצע */
-          --bs-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-          --bs-border: rgba(255, 255, 255, 0.18);
-
-          --bs-arrow-size: 46px;
-          --bs-arrow-color: #ffd700;
-          --bs-arrow-hover: #ffe270;
-        }
-
-        /* ========= SECTION BOX ========= */
         #bs-scope {
           position: relative;
-          padding-inline: clamp(24px, 7vw, 120px);
-          padding-block: clamp(32px, 6vh, 100px);
-          color: var(--bs-text);
-        }
-        #bs-scope::after {
-          content: none; /* לא מצייר פס זהב/מסגרת – נטרול מלא של הפסאודו־אלמנט */
+          padding-inline: clamp(0.8rem, 2vw, 1.6rem);
+          padding-block: clamp(2rem, 4vw, 3rem);
+          color: var(--public-text);
         }
 
-        /* ========= TITLES ========= */
         #bs-scope .bs-title {
-          margin: 0 0 6px;
-          font-weight: 800;
-          font-size: 1.4rem;
-          background: linear-gradient(90deg, var(--bs-gold), var(--bs-gold2), #d4a017);
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
+          margin: 0 0 0.65rem;
           text-align: center;
+          font-weight: 800;
+          font-size: clamp(1.7rem, 2.6vw, 2.3rem);
         }
+
         #bs-scope .bs-sub {
-          margin: 20px 0 44px;
+          margin: 0 0 1.6rem;
           text-align: center;
           color: #e7e0cf;
-          opacity: 0.9;
-          font-size: 0.92rem;
+          opacity: 0.92;
+          font-size: clamp(1rem, 1.25vw, 1.18rem);
         }
 
-        /* ========= SWIPER SCOPE ========= */
-        :global(#bs-scope .bs-swiper) {
-          overflow: visible;
-          padding: 10px 4px 16px;
-          padding-inline: 0;
+        #bs-scope .bs-error-msg {
+          width: fit-content;
+          margin: 0 auto 1.35rem;
+          color: #f8efe2;
+          background: linear-gradient(180deg, rgba(164, 39, 39, 0.42), rgba(92, 20, 20, 0.3));
+          border: 1px solid rgba(255, 214, 214, 0.28);
+          box-shadow:
+            0 10px 24px rgba(0, 0, 0, 0.22),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+          text-shadow: none;
         }
 
-        :global(#bs-scope .bs-slide) {
-          width: var(--bs-slide-w-desktop);
-        }
-        @media (max-width: 899px) {
-          :global(#bs-scope .bs-slide) {
-            width: var(--bs-slide-w-mobile);
-          }
-        }
-        /* שליטה במרחק החיצים מהקצוות */
-        #bs-scope {
-          --bs-arrow-offset-desktop: -10rem; /* שלילי = יוצא עוד החוצה */
-          --bs-arrow-offset-mobile: -1rem;
-        }
-
-        /* ===== Grid קטן ומאוזן לעין ===== */
         .bs-grid {
           display: grid;
-          justify-content: center; /* ממרכז את כל הגריד */
-          grid-template-columns: repeat(3, 350px); /* בדיוק 3 כרטיסים של 350px */
-          gap: 32px; /* רווח בין הכרטיסים */
-          width: 100%; /* נמתח על כל רוחב המסך */
-          padding-inline: clamp(16px, 3vw, 48px); /* רווח קטן מהקצוות */
-          box-sizing: border-box; /* מבטיח שהרווחים מחושבים נכון */
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 1rem;
+          align-items: start;
+          width: 100%;
+          max-width: 96rem;
+          margin: 0 auto;
         }
 
-        @media (max-width: 1100px) {
+        @media (max-width: 1500px) {
           .bs-grid {
-            grid-template-columns: repeat(2, 350px);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
           }
         }
 
-        @media (max-width: 750px) {
+        @media (max-width: 1180px) {
           .bs-grid {
-            grid-template-columns: repeat(1, 350px);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
           }
         }
 
-        /* כרטיס */
+        @media (max-width: 860px) {
+          .bs-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+          }
+        }
+
+        @media (max-width: 560px) {
+          .bs-grid {
+          }
+        }
+
         .bs-card {
           position: relative;
           display: grid;
-          gap: 10px;
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.16);
-          border-radius: 14px;
-          padding: 8px; /* ← פחות Padding */
-          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+          gap: 0.72rem;
+          align-content: start;
+          padding: 0.72rem;
+          border-radius: 1.5rem;
+          background: linear-gradient(180deg, rgba(243, 238, 223, 0.985), rgba(235, 228, 210, 0.975));
+          border: 1px solid rgba(49, 73, 107, 0.24);
+          box-shadow:
+            0 14px 32px rgba(7, 16, 30, 0.18),
+            inset 0 1px 0 rgba(255, 255, 255, 0.62);
+          transition:
+            transform 0.22s ease,
+            box-shadow 0.22s ease,
+            border-color 0.22s ease;
         }
+
         .bs-card:hover {
-          transform: translateY(-2px);
-          border-color: rgba(255, 215, 0, 0.35);
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+          transform: translateY(-4px);
+          box-shadow:
+            0 20px 38px rgba(7, 16, 30, 0.22),
+            inset 0 1px 0 rgba(255, 255, 255, 0.68);
         }
+
         .bs-download-btn {
-          position: relative;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 8px;
-          padding: 8px 14px;
-          margin-bottom: 6px; /* רווח מהתמונה */
-          border-radius: 10px;
-          background: rgba(0, 0, 0, 0.45);
-          color: #ffd700;
-          font-weight: 700;
-          text-decoration: none;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          backdrop-filter: blur(6px);
-          transition: background 0.2s ease, transform 0.2s ease;
-        }
-        .bs-download-btn:hover {
-          background: rgba(0, 0, 0, 0.65);
-          transform: scale(1.04);
-        }
-        .bs-download-label {
-          font-size: 0.95rem;
-        }
-        .bs-download-label {
+          gap: 0.42rem;
+          width: 100%;
+          padding: 0.62rem 0.8rem;
+          margin: 0;
+          border: 1px solid rgba(49, 73, 107, 0.28);
+          border-radius: 0.95rem;
+          background: linear-gradient(180deg, #f8f3e7, #ddd1ba);
+          color: #2c4466;
+          font-size: clamp(0.78rem, 0.9vw, 0.92rem);
           font-weight: 800;
-          font-size: 0.95rem;
+          cursor: pointer;
+          box-shadow:
+            0 8px 18px rgba(20, 34, 53, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7);
+          transition:
+            transform 0.18s ease,
+            filter 0.18s ease;
         }
 
-        /* תיבה לתמונה — קטנה יותר + דהייה בהובר */
+        .bs-download-btn:hover {
+          filter: brightness(1.02);
+          transform: translateY(-1px);
+        }
+
+        .bs-download-btn:active {
+          transform: translateY(0);
+        }
+
         .bs-imgBox {
-          all: unset;
           position: relative;
           display: block;
           width: 100%;
-          aspect-ratio: 3/4;
-          border-radius: 12px;
+          aspect-ratio: 3 / 4;
+          border: 0;
+          border-radius: 1.15rem;
           overflow: hidden;
-          background: #0b0b0b;
+          background: linear-gradient(180deg, #213a5a, #31496b);
+          padding: 0.34rem;
           cursor: pointer;
-          border: 1px solid rgba(255, 215, 0, 0.22);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            0 10px 24px rgba(18, 32, 52, 0.16);
         }
+
         .bs-img {
-          object-fit: contain;
-          transition: filter 0.25s ease, transform 0.25s ease;
-        }
-        .bs-card:hover .bs-img {
-          filter: brightness(0.82);
-          transform: scale(1.01);
+          object-fit: cover;
+          border-radius: 0.9rem;
         }
 
-        .bs-overlay {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 6px;
-          background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 3.35));
-          color: #fff;
-          font-weight: 700;
-          opacity: 0;
-          transition: opacity 0.2s ease;
-          pointer-events: none;
-        }
-        .bs-card:hover .bs-overlay {
-          opacity: 1;
-          scale: 1.1;
-        }
-
-        .bs-overlay-icon {
-          display: inline-block;
-          font-size: 1.8rem;
-          animation: bs-pulse 1.2s ease-in-out infinite;
-        }
-        @keyframes bs-pulse {
-          0%,
-          100% {
-            transform: scale(1);
-          }
-          50% {
-            transform: scale(1.18);
-          }
-        }
-        .bs-overlay-text {
-          font-size: 1.2rem;
-          background: rgba(0, 0, 0, 0.45);
-          padding: 0.25rem 0.5rem;
-          border-radius: 0.6rem;
-          border: 1px solid rgba(255, 255, 255, 0.18);
-          backdrop-filter: blur(4px);
-        }
-
-        .bs-caption {
-          text-align: center;
+        .bs-caption,
+        #bs-scope .bs-caption {
+          color: #2c4466;
+          font-size: clamp(0.88rem, 0.95vw, 1rem);
           font-weight: 800;
-          font-size: 0.92rem;
-          color: #ffd700;
-          text-shadow: 0 0 6px rgba(255, 215, 0, 0.25);
-          white-space: nowrap;
+          line-height: 1.35;
+          text-align: center;
+          padding: 0 0.15rem 0.1rem;
+          min-height: 2.65em;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          -webkit-box-orient: vertical;
           overflow: hidden;
-          text-overflow: ellipsis;
-          padding: 2px 4px 6px;
         }
 
         .bs-modal {
           position: fixed;
           inset: 0;
           z-index: 9999;
-          background: rgba(0, 0, 0, 0.82);
-          display: grid;
-          place-items: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: clamp(0.8rem, 2vw, 1.5rem);
+          background: rgba(7, 16, 30, 0.72);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
         }
+
         .bs-modal-inner {
-          position: relative;
-          aspect-ratio: 3 / 4;
-          height: min(100vh, 900px);
-          max-width: 85vw;
-          width: 34vw;
-          background: #0a0a0a;
-          border-radius: 14px;
-          border: 1px solid rgba(255, 255, 255, 0.18);
-          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-          overflow: hidden;
-          display: grid;
-          grid-template-rows: auto 1fr;
+          width: min(92vw, 42rem);
+          max-height: 92vh;
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          padding: clamp(0.72rem, 1.2vw, 0.95rem);
+          border-radius: 1.7rem;
+          background: linear-gradient(180deg, rgba(243, 238, 223, 0.985), rgba(235, 228, 210, 0.975));
+          border: 1px solid rgba(49, 73, 107, 0.32);
+          box-shadow:
+            0 28px 80px rgba(3, 10, 20, 0.42),
+            inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
 
-        @media (max-width: 699px) {
-          .bs-download-btn {
-            top: 8px;
-            left: 8px;
-            width: 34px;
-            height: 34px;
-          }
-          .bs-modal-inner {
-            height: 88vh;
-            padding: 0;
-          }
-          .bs-modal-close {
-            left: 10px;
-            top: 10px;
-            height: 38px;
-          }
-          .bs-modal-download {
-            left: 58px;
-            top: 10px;
-            height: 38px;
-          }
-        }
-
-        /* סרגל עליון – לא על התמונה */
-        .bs-modal-toolbar {
+        .bs-modal-topbar {
           display: grid;
           grid-template-columns: auto 1fr auto;
           align-items: center;
-          gap: 12px;
-          padding: 8px 14px;
-          background: rgba(0, 0, 0, 0.65);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          gap: 0.65rem;
+          margin-bottom: 0.75rem;
         }
 
         .bs-modal-title {
+          min-width: 0;
           text-align: center;
-          font-weight: 800;
-          color: #ffd700;
+          color: #2c4466;
+          font-weight: 900;
+          font-size: clamp(0.98rem, 1.4vw, 1.22rem);
+          line-height: 1.2;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
-          padding-inline: 8px;
         }
 
-        /* תמונה גדולה */
+        .bs-modal-frame {
+          position: relative;
+          padding: 0.42rem;
+          border-radius: 1.35rem;
+          background: linear-gradient(180deg, #213a5a, #31496b);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            0 12px 28px rgba(18, 32, 52, 0.2);
+        }
+
         .bs-modal-imgBox {
           position: relative;
           width: 100%;
-          height: calc(100% - var(--h)); /* ← לא נחתך יותר */
+          aspect-ratio: 3 / 4;
+          max-height: calc(92vh - 8rem);
+          border-radius: 1rem;
+          overflow: hidden;
+          background: #d9cfbb;
         }
+
         .bs-modal-img {
           object-fit: contain;
         }
 
         .bs-modal-close,
         .bs-modal-download {
-          height: 38px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          height: 2.8rem;
+          min-width: 2.8rem;
           padding: 0 0.9rem;
-          display: grid;
-          place-items: center;
-          border-radius: 10px;
-          background: rgba(0, 0, 0, 0.45);
-          color: #ffd700;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          backdrop-filter: blur(6px);
+          border: 1px solid rgba(49, 73, 107, 0.38);
+          border-radius: 0.9rem;
+          background: linear-gradient(180deg, #f8f3e7, #ddd1ba);
+          color: #2c4466;
+          font-weight: 800;
+          font-size: 0.96rem;
           cursor: pointer;
-          text-decoration: none;
-          font-weight: 700;
-          transition: transform 0.15s ease, background 0.15s ease;
+          box-shadow:
+            0 8px 18px rgba(20, 34, 53, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7);
+          transition:
+            transform 0.18s ease,
+            filter 0.18s ease;
         }
+
         .bs-modal-close:hover,
         .bs-modal-download:hover {
-          transform: scale(1.06);
-          background: rgba(0, 0, 0, 0.6);
+          filter: brightness(1.03);
+          transform: translateY(-1px);
         }
 
-        /* כיתוב במודל */
-        .bs-modal-caption {
-          position: absolute;
-          bottom: 0;
-          inset-inline: 0;
-          color: #ffd700;
-          text-align: center;
-          font-weight: 800;
-          padding: 0.4rem 0.8rem;
-          background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
-          pointer-events: none;
+        .bs-modal-close:active,
+        .bs-modal-download:active {
+          transform: translateY(0);
         }
 
-        .bs-caption {
-          text-align: center;
-          font-weight: 800;
-          font-size: 0.95rem;
-          color: #ffd700;
-          text-shadow: 0 0 6px rgba(255, 215, 0, 0.25);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          padding: 4px 6px 6px;
-        }
+        @media (max-width: 640px) {
+          #bs-scope {
+            padding-inline: 0.4rem;
+            padding-block: 1.4rem;
+          }
 
-        #bs-scope .bs-caption {
-          text-align: center;
-          font-weight: 800;
-          font-size: 0.95rem;
-          color: var(--bs-gold);
-          text-shadow: 0 0 6px rgba(255, 215, 0, 0.25);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          #bs-scope .bs-title {
+            font-size: 1.35rem;
+          }
+
+          #bs-scope .bs-sub {
+            font-size: 0.92rem;
+            margin-bottom: 1rem;
+          }
+
+          .bs-card {
+            padding: 0.62rem;
+            gap: 0.62rem;
+            border-radius: 1.2rem;
+          }
+
+          .bs-imgBox {
+            border-radius: 1rem;
+            padding: 0.28rem;
+          }
+
+          .bs-img {
+            border-radius: 0.78rem;
+          }
+
+          .bs-caption,
+          #bs-scope .bs-caption {
+            font-size: 0.86rem;
+            min-height: auto;
+          }
+
+          .bs-modal {
+            padding: 0.65rem;
+          }
+
+          .bs-modal-inner {
+            width: min(96vw, 25rem);
+            padding: 0.62rem;
+            border-radius: 1.15rem;
+          }
+
+          .bs-modal-topbar {
+            gap: 0.42rem;
+            margin-bottom: 0.55rem;
+          }
+
+          .bs-modal-title {
+            font-size: 0.88rem;
+          }
+
+          .bs-modal-frame {
+            padding: 0.32rem;
+            border-radius: 1rem;
+          }
+
+          .bs-modal-imgBox {
+            border-radius: 0.78rem;
+            max-height: calc(92vh - 6.5rem);
+          }
+
+          .bs-modal-close,
+          .bs-modal-download {
+            height: 2.35rem;
+            min-width: 2.35rem;
+            padding: 0 0.68rem;
+            border-radius: 0.72rem;
+            font-size: 0.84rem;
+          }
+
+          .bs-open-label {
+            font-size: 0.76rem;
+            padding: 0.36rem 0.58rem;
+          }
         }
       `}</style>
     </section>

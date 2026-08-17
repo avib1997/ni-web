@@ -1,6 +1,7 @@
 // File: src/app/admin/sections/prayers-admin.tsx
 'use client'
 import { useCallback, useEffect, useRef, useState, forwardRef, useImperativeHandle } from 'react'
+import { useAppToast } from '@/hooks/useAppToast'
 import { DayType, DisplayNames, MetaBag, PrayerRow, ShabbatBlock, ShabbatBlockKind, ShabbatExtras, dotBreak, emptyRow, LABELS, LS, save, load } from '../types'
 
 // ה־handle שהמודאל משתמש בו
@@ -119,9 +120,9 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
   const [shabbatLayout, setShabbatLayout] = useState<ShabbatBlock[]>([])
   const [shabbatTitle, setShabbatTitle] = useState('תפילות שבת / חג')
 
-  const [ok, setOk] = useState(false)
-  const [ready, setReady] = useState(false)
-  const firstPrayersLoadRef = useRef(true)
+    const [ok, setOk] = useState(false)
+    const [ready, setReady] = useState(false)
+    const firstPrayersLoadRef = useRef(true)
 
   const dirtyRef = useRef(false)
   useEffect(() => {
@@ -216,9 +217,9 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
     })()
   }, [ready, ok])
 
-  function setCell(t: DayType, field: keyof PrayerRow, val: string) {
-    setRows((prev) => prev.map((r) => (r.dayType === t ? { ...r, [field]: val } : r)))
-  }
+  // function setCell(t: DayType, field: keyof PrayerRow, val: string) {
+  //   setRows((prev) => prev.map((r) => (r.dayType === t ? { ...r, [field]: val } : r)))
+  // }
 
   async function saveAllPrayers() {
     const payload = { rows, displayNames, shabbatExtras, shabbatLayout, shabbatTitle, weekdayNote }
@@ -232,8 +233,38 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
       alert('נשמר ל־AWS ✅')
       dirtyRef.current = false
     } catch {
+      // Local fallback save
+      console.log('[prayers-admin] saving local rows =', rows)
+      console.log('[prayers-admin] saving local meta =', {
+        displayNames,
+        shabbatExtras,
+        shabbatLayout,
+        shabbatTitle,
+        weekdayNote
+      })
+
       save(LS.PRAYERS, rows)
       save(LS.META, { displayNames, shabbatExtras, shabbatLayout, shabbatTitle, weekdayNote })
+
+      console.log('[prayers-admin] local save keys =', {
+        prayersKey: LS.PRAYERS,
+        metaKey: LS.META
+      })
+      console.log('[prayers-admin] local saved prayers check =', load(LS.PRAYERS, [] as PrayerRow[]))
+      console.log(
+        '[prayers-admin] local saved meta check =',
+        load(
+          LS.META,
+          {} as {
+            displayNames?: DisplayNames
+            shabbatExtras?: ShabbatExtras
+            shabbatLayout?: ShabbatBlock[]
+            shabbatTitle?: string
+            weekdayNote?: string
+          }
+        )
+      )
+
       alert('נשמר מקומית (fallback) ✅')
     }
   }
@@ -399,11 +430,13 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
   }, [rows, displayNames, shabbatTitle, weekdayNote])
 
   // נשלוף שורות נוחות לשימוש
-  const weekdayRow = rows.find((r) => r.dayType === 'WEEKDAY') ?? emptyRow('WEEKDAY')
+  // const weekdayRow = rows.find((r) => r.dayType === 'WEEKDAY') ?? emptyRow('WEEKDAY')
 
   return (
     <section id="prayers">
       {/* --- קטע 1: ימי חול --- */}
+      {/* Weekday editor hidden for now */}
+      {/*
       <section className="card" style={{ marginBottom: 16 }}>
         <div className="h2">{LABELS['WEEKDAY']}</div>
 
@@ -430,48 +463,34 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
           </div>
         </div>
       </section>
+      */}
 
       {/* --- קטע 2: שבת / חג – הכל כבלוקים אחידים לעריכה --- */}
       <section className="card" style={{ marginBottom: 16 }}>
         <div className="h2">{shabbatTitle || LABELS['SHABBAT']}</div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '170px 1fr',
-            gap: 8,
-            alignItems: 'center',
-            marginBottom: 10
-          }}
-        >
-          <label className="adm-label-main">כותרת ראשית</label>
-          <input className="adm-input" value={shabbatTitle} onChange={(e) => setShabbatTitle(e.target.value)} placeholder="שבת / חג / פרשת שבוע" />
+        <div className="shab-editor-top">
+          <div className="shab-editor-titleRow">
+            <label className="adm-label-main">כותרת ראשית</label>
+            <input className="adm-input" value={shabbatTitle} onChange={(e) => setShabbatTitle(e.target.value)} placeholder="שבת / חג / פרשת שבוע" />
+          </div>
+
+          <div className="shab-editor-actions">
+            <button type="button" className="btn" onClick={() => addBlock('HEADER')}>
+              הוסף כותרת
+            </button>
+            <button type="button" className="btn" onClick={() => addBlock('PRAYER')}>
+              הוסף תפילה
+            </button>
+            <button type="button" className="btn" onClick={() => addBlock('NOTE')}>
+              הוסף הודעה
+            </button>
+          </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 8,
-            marginBottom: 10,
-            justifyContent: 'center'
-          }}
-        >
-          <button type="button" className="btn" onClick={() => addBlock('HEADER')}>
-            הוסף כותרת
-          </button>
-          <button type="button" className="btn" onClick={() => addBlock('PRAYER')}>
-            הוסף תפילה
-          </button>
-          <button type="button" className="btn" onClick={() => addBlock('NOTE')}>
-            הוסף הודעה
-          </button>
-        </div>
-
-        {shabbatLayout.length === 0 ? (
+        {shabbatLayout.length === 0 ?
           <p style={{ margin: 0, color: '#777' }}>אין בלוקים עדיין.</p>
-        ) : (
-          <ol
+        : <ol
             style={{
               listStyle: 'none',
               padding: 0,
@@ -481,7 +500,8 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
             }}
           >
             {shabbatLayout.map((b, idx) => (
-              <li key={b.id} className="card" style={{ padding: 12 }}>
+              <li key={b.id} className="card shab-block-card" style={{ padding: 12 }}>
+                {' '}
                 {b.kind === 'HEADER' && (
                   <div className="adm-row adm-row--header">
                     <span className="adm-num">{idx + 1}</span>
@@ -506,7 +526,6 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
                     </div>
                   </div>
                 )}
-
                 {b.kind === 'PRAYER' && (
                   <div className="adm-row adm-row--prayer">
                     <span className="adm-num">{idx + 1}</span>
@@ -533,7 +552,6 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
                     </div>
                   </div>
                 )}
-
                 {b.kind === 'NOTE' && (
                   <>
                     <div className="adm-row adm-row--note">
@@ -566,7 +584,7 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
               </li>
             ))}
           </ol>
-        )}
+        }
       </section>
 
       {/* --- כפתור איפוס מסוכן בתחתית דף העריכה --- */}
@@ -633,19 +651,28 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
         }
         .adm-actions {
           display: flex;
-          gap: 6px;
+          gap: 8px;
           white-space: nowrap;
+          align-items: center;
+          justify-content: flex-end;
         }
         .icon-btn {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 36px;
-          height: 36px;
+          width: 40px;
+          height: 40px;
           border-radius: 10px;
           border: 1px solid rgba(255, 255, 255, 0.25);
           background: rgba(255, 255, 255, 0.1);
           color: #fff;
+        }
+
+        .shab-block-card {
+          border: 1px solid rgba(255, 215, 0, 0.14);
+          box-shadow:
+            0 10px 22px rgba(0, 0, 0, 0.18),
+            inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
         .icon-btn svg {
           width: 18px;
@@ -723,8 +750,34 @@ const PrayersAdmin = forwardRef<PrayersAdminHandle, PrayersAdminProps>(function 
           filter: brightness(1.08);
         }
 
+        .shab-editor-top {
+          display: grid;
+          gap: 14px;
+          margin-bottom: 14px;
+          padding: 14px;
+          border: 1px solid rgba(255, 215, 0, 0.18);
+          border-radius: 14px;
+          background: rgba(255, 255, 255, 0.04);
+        }
+        .shab-editor-titleRow {
+          display: grid;
+          grid-template-columns: 170px 1fr;
+          gap: 10px;
+          align-items: center;
+        }
+        .shab-editor-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          justify-content: center;
+        }
+
         @media (max-width: 640px) {
           .wk-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .shab-editor-titleRow {
             grid-template-columns: 1fr;
           }
         }

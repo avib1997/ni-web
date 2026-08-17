@@ -1,18 +1,19 @@
 //src/app/page.tsx
 'use client'
 
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import CommunitySection from './sections/community'
+// import CommunitySection from './sections/community'
 import DonationStrip from './sections/DonationStrip'
-import TodayTimes from './sections/TodayTimes'
+// import TodayTimes from './sections/TodayTimes'
 import PrayerBoard from './sections/PrayerBoard'
 import AnnouncementsSection from './sections/AnnouncementsSection'
 import QuickLinksSection from './sections/QuickLinksSection'
-import DirectorySection from './sections/DirectorySection'
+// import DirectorySection from './sections/DirectorySection'
 import NavTabs from './sections/NavTabs'
 import Footer from './sections/Footer'
 import BusinessShowcase from './sections/BusinessShowcase'
+// import Test from './sections/Test'
 
 /* ------------ TYPES ------------ */
 type Announcement = { id: string; title: string; body: string; createdAt: string }
@@ -272,24 +273,35 @@ export default function Home() {
 
     return (
       <section className="card" id="roles-public" aria-label="בעלי תפקידים">
-        <div className="h2">🤝 בעלי תפקידים</div>
+        <h2 className="h2 board-main-title" id="roles-public-title">
+          בעלי תפקידים
+        </h2>
         <ul className="roles-list">
-          {roles.map((r) => (
-            <li key={r.id} className="role-item">
-              <div className="role-title">{r.title || 'תפקיד'}</div>
-              <div className="role-name">{r.name || '—'}</div>
+          {roles.map((r, index) => (
+            <React.Fragment key={r.id}>
+              <li className="role-item">
+                <div className="role-title">{r.title || 'תפקיד'}</div>
+                <div className="role-name">{r.name || '—'}</div>
 
-              {r.fields?.length ? (
-                <ul className="role-fields">
-                  {r.fields.map((f) => (
-                    <li key={f.id} className="role-field-line">
-                      <span className="role-field-label">{f.label || '־'}:</span>
-                      <span className="role-field-value">{linkify(f.label || '', f.value || '')}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </li>
+                {r.fields?.length ?
+                  <ul className="role-fields">
+                    {r.fields.map((f) => (
+                      <li key={f.id} className="role-field-line">
+                        <span className="role-field-label">{f.label || '־'}:</span>
+                        <span className="role-field-value">{linkify(f.label || '', f.value || '')}</span>
+                      </li>
+                    ))}
+                  </ul>
+                : null}
+              </li>
+
+              {index < roles.length - 1 ?
+                <div className="role-divider" aria-hidden="true">
+                  <span />
+                  <span />
+                </div>
+              : null}
+            </React.Fragment>
           ))}
         </ul>
 
@@ -300,29 +312,46 @@ export default function Home() {
             margin: 0;
             display: flex;
             flex-direction: column;
-            gap: 16px;
           }
 
           .role-item {
             text-align: center;
-            padding: 14px 8px;
-            border-radius: 14px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 0;
+            border: none;
+            position: relative;
+          }
+
+          .role-divider {
+            display: flex;
+            align-items: center;
+            width: 65%;
+            margin: 0 auto;
+          }
+
+          .role-divider span {
+            display: block;
+            height: 2px;
+            flex: 1;
+          }
+
+          .role-divider span:first-child {
+            background: linear-gradient(90deg, #2c4466, transparent);
+          }
+
+          .role-divider span:last-child {
+            background: linear-gradient(90deg, transparent, #2c4466);
           }
 
           .role-title {
-            color: #fff;
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 4px;
-          }
-
-          .role-name {
-            color: #ffd700;
+            /* Sharp Royal Blue */
+            background: linear-gradient(90deg, #002b5c, #0056b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
             font-weight: 800;
-            font-size: 1.25rem;
-            margin-bottom: 8px;
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
           }
 
           .role-fields {
@@ -332,22 +361,76 @@ export default function Home() {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
-            color: #ddd;
-            font-size: 0.9rem;
+            gap: 0.3rem;
+            /* כחול מטאלי כהה לפרטים הקטנים */
+            color: #2c5282;
+            font-size: 1.25rem;
+            font-weight: 700;
+          }
+
+          .role-field-label {
+            font-weight: 800;
+            color: #2b6cb0; /* גוון כחול נוסף להפרדה ויזואלית */
+          }
+
+          .role-name {
+            /* Deeper Metallic Blue for the name */
+            background: linear-gradient(180deg, #002b5c, #0056b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            font-size: 2.4rem;
+            margin-bottom: 0.6rem;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
           }
 
           .role-field-line {
             display: flex;
-            gap: 6px;
-          }
-
-          .role-field-label {
-            font-weight: 600;
+            gap: calc(6px * 1.5);
           }
 
           .role-field-value {
             font-weight: 400;
+          }
+
+          @media (max-width: 640px) {
+            .roles-list {
+              gap: 0.25rem;
+            }
+
+            .role-item {
+              padding: 0.6rem 0.45rem;
+              border-radius: 10px;
+            }
+
+            .role-divider {
+              width: 82%;
+            }
+
+            .role-title {
+              font-size: 0.82rem;
+              margin-bottom: 0.12rem;
+              line-height: 1.15;
+            }
+
+            .role-name {
+              font-size: 0.94rem;
+              margin-bottom: 0.28rem;
+              line-height: 1.12;
+            }
+
+            .role-fields {
+              gap: 0.12rem;
+              font-size: 0.74rem;
+              line-height: 1.2;
+            }
+
+            .role-field-line {
+              gap: 0.2rem;
+              flex-wrap: wrap;
+              justify-content: center;
+            }
           }
         `}</style>
       </section>
@@ -575,34 +658,134 @@ export default function Home() {
 
   return (
     <div className="public-root">
-      <main style={{ maxWidth: 980, margin: '0 auto', padding: 16 }}>
-        <Image src="/hero-banner.png" alt="תמונת רקע בית הכנסת" width={1200} height={400} className="hero-banner" priority />
-
-        <section style={{ fontSize: '1.5rem', padding: '28px 20px', textAlign: 'center', borderRadius: 12, marginBottom: 16 }}>
-          <h2 style={{ margin: '0 0 8px' }}>ברוכים הבאים לבית הכנסת נתיבות ישראל</h2>
-          <p style={{ margin: 0 }}>זמני תפילות ,הודעות ותרומות — במבט אחד</p>
+      <main className="home-main">
+        <Image src="/dd.png" alt="תמונת רקע בית הכנסת" width={400} height={250} className="hero-banner" priority />
+        <section className="home-hero-intro">
+          <h1 className="home-hero-title">לוח תפילות של בית הכנסת ובית המדרש הגדול </h1>
+          <p className="home-hero-title1">היכל מלוכה</p>
+          <h2 className="home-hero-title">שעל ידי קהילת </h2>
+          <p className="home-hero-title2"> נתיבות ישראל</p>
+          <p className="home-hero-subtitle">זמני תפילות ,הודעות ותרומות — במבט אחד</p>
         </section>
-
         <NavTabs />
-        <TodayTimes />
+        {/* <TodayTimes /> */}
         <PrayerBoard />
+        {/* <Test /> */}
         <DonationStrip />
         <AnnouncementsSection />
         <QuickLinksSection />
-        <CommunitySection />
+        {/* <CommunitySection /> */}
         <RolesSection />
-        <DirectorySection />
+        {/* <DirectorySection /> */}
         <BusinessShowcase />
-
-        <section className="card" id="coming-soon">
-          <div className="h2">✨ בקרוב באתר ✨</div>
-          <p style={{ marginTop: 0, marginBottom: 12, color: '#a1a0a0' }}>אנחנו ממשיכים לשדרג את אתר בית הכנסת, ובקרוב יתווספו אזורים חדשים שישדרגו את חוויית המשתמש והקהילה:</p>
-          <ul style={{ margin: 0, paddingInlineStart: 18, display: 'grid', gap: 8 }}>
-            <li>ועוד חידושים בהמשך … </li>
-          </ul>
-          <p style={{ marginTop: 0, marginBottom: 12, color: '#a1a0a0', fontSize: 18 }}>להצעות שיפור והוספות שלחו ישירות לאבי ברודצקי 0545665166 BroTech660@gmail.com</p>
-        </section>
         <Footer />
+
+        <style jsx>{`
+          .home-main {
+            max-width: 80%;
+            margin: 0 auto;
+            padding: 16px;
+          }
+
+          .home-hero-intro {
+            font-size: 1.5rem;
+            margin-top: 12px;
+            padding: 28px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 16px;
+          }
+
+          .home-hero-title {
+            margin: 0 0 8px;
+          }
+
+          .home-hero-title1 {
+            font-family: var(--font-frank), 'Heebo', sans-serif;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 4px rgba(255, 215, 0, 0.45);
+            margin: 0 0 1.875rem;
+            justify-self: center;
+            line-height: 1.15;
+            font-size: 5rem;
+            margin: 0 0 8px;
+          }
+
+          .home-hero-title2 {
+            font-family: var(--font-frank), 'Heebo', sans-serif;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffd700, #fff6c3, #d4a017);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 4px rgba(255, 215, 0, 0.45);
+            margin: 0 0 1.875rem;
+            justify-self: center;
+            line-height: 1.15;
+            font-size: 3rem;
+            margin: 0 0 8px;
+          }
+
+          .home-hero-subtitle {
+            color: #e9e2d0;
+            margin: 0;
+          }
+
+          :global(.hero-banner) {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            margin: 0 auto;
+          }
+
+          @media (max-width: 640px) {
+            :global(.hero-banner) {
+              max-width: min(74vw, 240px);
+              margin: 0 auto 0.25rem;
+            }
+
+            .home-main {
+              max-width: 100%;
+              padding: 10px 8px 14px;
+            }
+
+            .home-hero-intro {
+              font-size: 1rem;
+              padding: 0.2rem 0.2rem 0.45rem;
+              margin-top: 0.2rem;
+              margin-bottom: 0.35rem;
+            }
+
+            .home-hero-title {
+              margin: 0 0 0.12rem;
+              line-height: 1.12;
+              font-size: 1.18rem;
+            }
+
+            .home-hero-title1 {
+              font-size: 2.2rem;
+              line-height: 0.96;
+              margin: 0 0 0.05rem;
+            }
+
+            .home-hero-title2 {
+              font-size: 1.62rem;
+              line-height: 1;
+              margin: 0 0 0.2rem;
+            }
+
+            .home-hero-subtitle {
+              font-size: 0.8rem;
+              line-height: 1.22;
+              margin-top: 0.08rem;
+            }
+          }
+        `}</style>
       </main>
     </div>
   )
